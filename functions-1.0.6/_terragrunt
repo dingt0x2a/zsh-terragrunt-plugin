@@ -4,13 +4,22 @@
 # Terraform/OpenTofu arguments are delegated to their native Zsh completions.
 
 _terragrunt_delegate_tf() {
-  if (( $+functions[_terraform] || $+_comps[terraform] )); then
-    _terraform
-  elif (( $+functions[_tofu] || $+_comps[tofu] )); then
-    _tofu
-  else
-    _default
+  local _tg_delegate_command=terraform _tg_delegate_function=_terraform
+
+  if (( ! $+functions[_terraform] && ! $+_comps[terraform] )); then
+    if (( $+functions[_tofu] || $+_comps[tofu] )); then
+      _tg_delegate_command=tofu
+      _tg_delegate_function=_tofu
+    else
+      _default
+      return
+    fi
   fi
+
+  # Native completion functions expect their own command name in words[1].
+  words=("$_tg_delegate_command" "${words[@]}")
+  (( CURRENT++ ))
+  "$_tg_delegate_function"
 }
 
 _terragrunt() {
@@ -443,8 +452,6 @@ _terragrunt() {
             '(-w --write)'{-w,--write}'[Write the rendered configuration to a file]' && ret=0
           ;;
         apply|destroy|force-unlock|import|init|output|plan|refresh|show|state|test|validate)
-          shift words
-          (( CURRENT-- ))
           _terragrunt_delegate_tf && ret=0
           ;;
       esac
