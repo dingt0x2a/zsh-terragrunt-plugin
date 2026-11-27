@@ -1,0 +1,2315 @@
+schema_version: 1
+tool: terragrunt
+version: 1.0.6
+source:
+  type: local-cli-help
+  command: terragrunt --help
+  note: Recursively collected from the locally installed Terragrunt 1.0.6 binary.
+usage: terragrunt [global options] <command> [options]
+description: Terragrunt is a flexible orchestration tool that allows Infrastructure as Code written in
+  OpenTofu/Terraform to scale. For documentation, see https://docs.terragrunt.com/.
+global_options:
+- name: --experiment
+  takes_value: true
+  description: Enables specific experiments. For a list of available experiments, see https://docs.terragrunt.com/reference/experiment-mode
+    .
+  env: TG_EXPERIMENT
+- name: --experiment-mode
+  takes_value: false
+  description: Enables experiment mode for Terragrunt. For more information, see https://docs.terragrunt.com/reference/experiment-mode
+    .
+  default: 'false'
+  env: TG_EXPERIMENT_MODE
+- name: --log-custom-format
+  takes_value: true
+  description: Set the custom log formatting.
+  env: TG_LOG_CUSTOM_FORMAT
+- name: --log-disable
+  takes_value: false
+  description: Disable logging.
+  default: 'false'
+  env: TG_LOG_DISABLE
+- name: --log-format
+  takes_value: true
+  description: Set the log format.
+  env: TG_LOG_FORMAT
+- name: --log-level
+  takes_value: true
+  description: 'Sets the logging level for Terragrunt. Supported levels: stderr, stdout, error, warn,
+    info, debug, trace.'
+  default: info
+  env: TG_LOG_LEVEL
+  values:
+  - stderr
+  - stdout
+  - error
+  - warn
+  - info
+  - debug
+  - trace
+- name: --log-show-abs-paths
+  takes_value: false
+  description: Show absolute paths in logs.
+  default: 'false'
+  env: TG_LOG_SHOW_ABS_PATHS
+- name: --no-color
+  takes_value: false
+  description: Disable color output.
+  default: 'false'
+  env: TG_NO_COLOR
+- name: --no-tip
+  takes_value: true
+  description: Disable specific tips from being displayed.
+  env: TG_NO_TIP
+- name: --no-tips
+  takes_value: false
+  description: Disable all tips from being displayed.
+  default: 'false'
+  env: TG_NO_TIPS
+- name: --non-interactive
+  takes_value: false
+  description: Assume "yes" for all prompts.
+  default: 'false'
+  env: TG_NON_INTERACTIVE
+- name: --strict-control
+  takes_value: true
+  description: Enables specific strict controls. For a list of available controls, run 'terragrunt info
+    strict'.
+  env: TG_STRICT_CONTROL
+- name: --strict-mode
+  takes_value: false
+  description: Enables strict mode for Terragrunt. For more information, run 'terragrunt info strict'.
+  default: 'false'
+  env: TG_STRICT_MODE
+- name: --working-dir
+  takes_value: true
+  description: The path to the directory of Terragrunt configurations. Default is current directory.
+  env: TG_WORKING_DIR
+- name: --help
+  takes_value: false
+  description: Show help.
+  aliases:
+  - -h
+  default: 'false'
+- name: --version
+  takes_value: false
+  description: Show terragrunt version.
+  aliases:
+  - -v
+  default: 'false'
+commands:
+  backend:
+    category: Main commands
+    description: Interact with OpenTofu/Terraform backend infrastructure.
+    usage: terragrunt backend <command>
+    commands:
+      bootstrap:
+        category: Commands
+        description: Bootstrap OpenTofu/Terraform backend infrastructure.
+        usage: terragrunt backend bootstrap [options]
+        options:
+        - name: --all
+          takes_value: false
+          description: Run the specified command on the stack of units in the current directory.
+          aliases:
+          - -a
+          env: TG_ALL
+        - name: --backend-bootstrap
+          takes_value: false
+          description: Automatically bootstrap backend infrastructure before attempting to use it.
+          env: TG_TG_BACKEND_BOOTSTRAP
+        - name: --backend-require-bootstrap
+          takes_value: false
+          description: When this flag is set Terragrunt will fail if the remote state bucket needs to
+            be created.
+          env: TG_TG_BACKEND_REQUIRE_BOOTSTRAP
+        - name: --config
+          takes_value: true
+          description: The path to the Terragrunt config file. Default is terragrunt.hcl.
+          env: TG_TG_CONFIG
+        - name: --disable-bucket-update
+          takes_value: false
+          description: When this flag is set Terragrunt will not update the remote state bucket.
+          env: TG_TG_DISABLE_BUCKET_UPDATE
+        - name: --download-dir
+          takes_value: true
+          description: The path to download OpenTofu/Terraform modules into. Default is .terragrunt-cache
+            in the working directory.
+          env: TG_TG_DOWNLOAD_DIR
+        - name: --fail-fast
+          takes_value: false
+          description: Fail immediately if any unit fails, rather than continuing to process remaining
+            units.
+          env: TG_FAIL_FAST
+        - name: --feature
+          takes_value: true
+          description: Set feature flags for the HCL code.
+          env: TG_TG_FEATURE
+      delete:
+        category: Commands
+        description: Delete OpenTofu/Terraform state.
+        usage: terragrunt backend delete [options]
+        options:
+        - name: --all
+          takes_value: false
+          description: Run the specified command on the stack of units in the current directory.
+          aliases:
+          - -a
+          env: TG_ALL
+        - name: --backend-bootstrap
+          takes_value: false
+          description: Automatically bootstrap backend infrastructure before attempting to use it.
+          env: TG_BACKEND_BOOTSTRAP
+        - name: --backend-require-bootstrap
+          takes_value: false
+          description: When this flag is set Terragrunt will fail if the remote state bucket needs to
+            be created.
+          env: TG_BACKEND_REQUIRE_BOOTSTRAP
+        - name: --config
+          takes_value: true
+          description: The path to the Terragrunt config file. Default is terragrunt.hcl.
+          env: TG_CONFIG
+        - name: --disable-bucket-update
+          takes_value: false
+          description: When this flag is set Terragrunt will not update the remote state bucket.
+          env: TG_DISABLE_BUCKET_UPDATE
+        - name: --download-dir
+          takes_value: true
+          description: The path to download OpenTofu/Terraform modules into. Default is .terragrunt-cache
+            in the working directory.
+          env: TG_DOWNLOAD_DIR
+        - name: --fail-fast
+          takes_value: false
+          description: Fail immediately if any unit fails, rather than continuing to process remaining
+            units.
+          env: TG_FAIL_FAST
+        - name: --feature
+          takes_value: true
+          description: Set feature flags for the HCL code.
+          env: TG_FEATURE
+        - name: --force
+          takes_value: false
+          description: Force the backend to be deleted, even if the bucket is not versioned.
+          env: TG_FORCE
+      migrate:
+        category: Commands
+        description: Migrate OpenTofu/Terraform state from one location to another.
+        usage: terragrunt backend migrate [options] <src-unit> <dst-unit>
+        options:
+        - name: --backend-bootstrap
+          takes_value: false
+          description: Automatically bootstrap backend infrastructure before attempting to use it.
+          env: TG_BACKEND_BOOTSTRAP
+        - name: --backend-require-bootstrap
+          takes_value: false
+          description: When this flag is set Terragrunt will fail if the remote state bucket needs to
+            be created.
+          env: TG_BACKEND_REQUIRE_BOOTSTRAP
+        - name: --config
+          takes_value: true
+          description: The path to the Terragrunt config file. Default is terragrunt.hcl.
+          env: TG_CONFIG
+        - name: --disable-bucket-update
+          takes_value: false
+          description: When this flag is set Terragrunt will not update the remote state bucket.
+          env: TG_DISABLE_BUCKET_UPDATE
+        - name: --download-dir
+          takes_value: true
+          description: The path to download OpenTofu/Terraform modules into. Default is .terragrunt-cache
+            in the working directory.
+          env: TG_DOWNLOAD_DIR
+        - name: --feature
+          takes_value: true
+          description: Set feature flags for the HCL code.
+          env: TG_FEATURE
+        - name: --force
+          takes_value: false
+          description: Force the backend to be migrated, even if the bucket is not versioned.
+          env: TG_FORCE
+  exec:
+    category: Main commands
+    description: Execute an arbitrary command.
+    usage: terragrunt exec [options] -- <command>
+    options:
+    - name: --auth-provider-cmd
+      takes_value: true
+      description: Run the provided command and arguments to authenticate Terragrunt dynamically when
+        necessary.
+      env: TG_AUTH_PROVIDER_CMD
+    - name: --config
+      takes_value: true
+      description: The path to the Terragrunt config file. Default is terragrunt.hcl.
+      env: TG_CONFIG
+    - name: --download-dir
+      takes_value: true
+      description: The path to download OpenTofu/Terraform modules into. Default is .terragrunt-cache
+        in the working directory.
+      env: TG_DOWNLOAD_DIR
+    - name: --iam-assume-role
+      takes_value: true
+      description: Assume the specified IAM role before executing OpenTofu/Terraform.
+      env: TG_IAM_ASSUME_ROLE
+    - name: --iam-assume-role-duration
+      takes_value: true
+      description: Session duration for IAM Assume Role session.
+      env: TG_IAM_ASSUME_ROLE_DURATION
+    - name: --iam-assume-role-session-name
+      takes_value: true
+      description: Name for the IAM Assumed Role session.
+      env: TG_IAM_ASSUME_ROLE_SESSION_NAME
+    - name: --iam-assume-role-web-identity-token
+      takes_value: true
+      description: For AssumeRoleWithWebIdentity, the WebIdentity token.
+      env: TG_IAM_ASSUME_ROLE_WEB_IDENTITY_TOKEN
+    - name: --in-download-dir
+      takes_value: false
+      description: Run the provided command in the download directory.
+      env: TG_IN_DOWNLOAD_DIR
+    - name: --inputs-debug
+      takes_value: false
+      description: Write debug.tfvars to working folder to help root-cause issues.
+      env: TG_INPUTS_DEBUG
+    - name: --tf-path
+      takes_value: true
+      description: Path to the OpenTofu/Terraform binary. Default is tofu (on PATH).
+      env: TG_TF_PATH
+  run:
+    category: Main commands
+    description: Run an OpenTofu/Terraform command.
+    usage: terragrunt run [options] -- <tofu/terraform command>
+    options:
+    - name: --all
+      takes_value: false
+      description: Run the specified command on the stack of units in the current directory.
+      aliases:
+      - -a
+      env: TG_ALL
+    - name: --auth-provider-cmd
+      takes_value: true
+      description: Run the provided command and arguments to authenticate Terragrunt dynamically when
+        necessary.
+      env: TG_AUTH_PROVIDER_CMD
+    - name: --backend-bootstrap
+      takes_value: false
+      description: Automatically bootstrap backend infrastructure before attempting to use it.
+      env: TG_BACKEND_BOOTSTRAP
+    - name: --backend-require-bootstrap
+      takes_value: false
+      description: When this flag is set Terragrunt will fail if the remote state bucket needs to be created.
+      env: TG_BACKEND_REQUIRE_BOOTSTRAP
+    - name: --cas-clone-depth
+      takes_value: true
+      description: When using CAS, pass this value to git clone --depth (default 1; -1 clones full history).
+        For negative values use --cas-clone-depth=-1 so the dash doesn't result in the value being parsed
+        as a flag.
+      env: TG_CAS_CLONE_DEPTH
+    - name: --config
+      takes_value: true
+      description: The path to the Terragrunt config file. Default is terragrunt.hcl.
+      env: TG_CONFIG
+    - name: --dependency-fetch-output-from-state
+      takes_value: false
+      description: Enable the dependency-fetch-output-from-state experiment to fetch dependency output
+        directly from the state file instead of using tofu/terraform output.
+      env: TG_DEPENDENCY_FETCH_OUTPUT_FROM_STATE
+    - name: --destroy-dependencies-check
+      takes_value: false
+      description: When this flag is set, Terragrunt will check for dependent units when destroying.
+      env: TG_DESTROY_DEPENDENCIES_CHECK
+    - name: --disable-bucket-update
+      takes_value: false
+      description: When this flag is set Terragrunt will not update the remote state bucket.
+      env: TG_DISABLE_BUCKET_UPDATE
+    - name: --download-dir
+      takes_value: true
+      description: The path to download OpenTofu/Terraform modules into. Default is .terragrunt-cache
+        in the working directory.
+      env: TG_DOWNLOAD_DIR
+    - name: --fail-fast
+      takes_value: false
+      description: Fail immediately if any unit fails, rather than continuing to process remaining units.
+      env: TG_FAIL_FAST
+    - name: --feature
+      takes_value: true
+      description: Set feature flags for the HCL code.
+      env: TG_FEATURE
+    - name: --filter
+      takes_value: true
+      description: Filter components using filter syntax. Can be specified multiple times for union (OR)
+        semantics.
+      env: TG_FILTER
+    - name: --filter-affected
+      takes_value: false
+      description: Filter components affected by changes between main and HEAD. Equivalent to --filter=[main...HEAD].
+      env: TG_FILTER_AFFECTED
+    - name: --filter-allow-destroy
+      takes_value: false
+      description: Allow destroy runs when using Git-based filters.
+      env: TG_FILTER_ALLOW_DESTROY
+    - name: --filters-file
+      takes_value: true
+      description: Path to a file containing filter queries, one per line. Default is .terragrunt-filters.
+      env: TG_FILTERS_FILE
+    - name: --graph
+      takes_value: false
+      description: Run the specified OpenTofu/Terraform command following the Directed Acyclic Graph (DAG)
+        of dependencies.
+      env: TG_GRAPH
+    - name: --graph-root
+      takes_value: true
+      description: Root directory from where to build graph dependencies.
+      env: TG_GRAPH_ROOT
+    - name: --iam-assume-role
+      takes_value: true
+      description: Assume the specified IAM role before executing OpenTofu/Terraform.
+      env: TG_IAM_ASSUME_ROLE
+    - name: --iam-assume-role-duration
+      takes_value: true
+      description: Session duration for IAM Assume Role session.
+      env: TG_IAM_ASSUME_ROLE_DURATION
+    - name: --iam-assume-role-session-name
+      takes_value: true
+      description: Name for the IAM Assumed Role session.
+      env: TG_IAM_ASSUME_ROLE_SESSION_NAME
+    - name: --iam-assume-role-web-identity-token
+      takes_value: true
+      description: For AssumeRoleWithWebIdentity, the WebIdentity token.
+      env: TG_IAM_ASSUME_ROLE_WEB_IDENTITY_TOKEN
+    - name: --inputs-debug
+      takes_value: false
+      description: Write debug.tfvars to working folder to help root-cause issues.
+      env: TG_INPUTS_DEBUG
+    - name: --json-out-dir
+      takes_value: true
+      description: Directory to store json plan files.
+      env: TG_JSON_OUT_DIR
+    - name: --no-auto-approve
+      takes_value: false
+      description: Don't automatically append '-auto-approve' to the underlying OpenTofu/Terraform commands
+        run with 'run --all'.
+      env: TG_NO_AUTO_APPROVE
+    - name: --no-auto-init
+      takes_value: false
+      description: Don't automatically run 'terraform/tofu init' during other terragrunt commands. You
+        must run 'terragrunt init' manually.
+      env: TG_NO_AUTO_INIT
+    - name: --no-auto-provider-cache-dir
+      takes_value: false
+      description: Disable the auto-provider-cache-dir feature even when the experiment is enabled.
+      env: TG_NO_AUTO_PROVIDER_CACHE_DIR
+    - name: --no-auto-retry
+      takes_value: false
+      description: Don't automatically re-run command in case of transient errors.
+      env: TG_NO_AUTO_RETRY
+    - name: --no-cas
+      takes_value: false
+      description: Disable the CAS (Content Addressable Storage) feature even when the experiment is enabled.
+      env: TG_NO_CAS
+    - name: --no-discovery-auth-provider-cmd
+      takes_value: false
+      description: Skip running --auth-provider-cmd during the discovery phase. Requires the 'opt-out-auth'
+        experiment.
+      env: TG_NO_DISCOVERY_AUTH_PROVIDER_CMD
+    - name: --no-filters-file
+      takes_value: false
+      description: Disable automatic reading of .terragrunt-filters file.
+      env: TG_NO_FILTERS_FILE
+    - name: --no-stack-generate
+      takes_value: false
+      description: Disable automatic stack regeneration before running the command.
+      env: TG_NO_STACK_GENERATE
+    - name: --out-dir
+      takes_value: true
+      description: Directory to store plan files.
+      env: TG_OUT_DIR
+    - name: --parallelism
+      takes_value: true
+      description: Parallelism for --all commands.
+      env: TG_PARALLELISM
+    - name: --provider-cache
+      takes_value: false
+      description: Enables Terragrunt's provider caching.
+      env: TG_PROVIDER_CACHE
+    - name: --provider-cache-dir
+      takes_value: true
+      description: The path to the Terragrunt provider cache directory. By default, 'terragrunt/providers'
+        folder in the user cache directory.
+      env: TG_PROVIDER_CACHE_DIR
+    - name: --provider-cache-hostname
+      takes_value: true
+      description: The hostname of the Terragrunt Provider Cache server. By default, 'localhost'.
+      env: TG_PROVIDER_CACHE_HOSTNAME
+    - name: --provider-cache-port
+      takes_value: true
+      description: The port of the Terragrunt Provider Cache server. By default, assigned automatically.
+      env: TG_PROVIDER_CACHE_PORT
+    - name: --provider-cache-registry-names
+      takes_value: true
+      description: The list of remote registries to cached by Terragrunt Provider Cache server. By default,
+        'registry.terraform.io', 'registry.opentofu.org'.
+      env: TG_PROVIDER_CACHE_REGISTRY_NAMES
+    - name: --provider-cache-token
+      takes_value: true
+      description: The token for authentication to the Terragrunt Provider Cache server. By default, assigned
+        automatically.
+      env: TG_PROVIDER_CACHE_TOKEN
+    - name: --queue-ignore-dag-order
+      takes_value: false
+      description: Ignore DAG order for --all commands.
+      env: TG_QUEUE_IGNORE_DAG_ORDER
+    - name: --queue-ignore-errors
+      takes_value: false
+      description: Continue processing Units even if a dependency fails.
+      env: TG_QUEUE_IGNORE_ERRORS
+    - name: --report-file
+      takes_value: true
+      description: Path to generate report file in.
+      env: TG_REPORT_FILE
+    - name: --report-format
+      takes_value: true
+      description: Format of the report file.
+      env: TG_REPORT_FORMAT
+    - name: --report-schema-file
+      takes_value: true
+      description: Path to generate report schema file in.
+      env: TG_REPORT_SCHEMA_FILE
+    - name: --source
+      takes_value: true
+      description: Download OpenTofu/Terraform configurations from the specified source into a temporary
+        folder, and run Terraform in that temporary folder.
+      env: TG_SOURCE
+    - name: --source-map
+      takes_value: true
+      description: Replace any source URL (including the source URL of a config pulled in with dependency
+        blocks) that has root source with dest.
+      env: TG_SOURCE_MAP
+    - name: --source-update
+      takes_value: false
+      description: Delete the contents of the temporary folder to clear out any old, cached source code
+        before downloading new source code into it.
+      env: TG_SOURCE_UPDATE
+    - name: --summary-disable
+      takes_value: false
+      description: Disable the summary output at the end of a run.
+      env: TG_SUMMARY_DISABLE
+    - name: --summary-per-unit
+      takes_value: false
+      description: Show duration information for each unit in the summary output.
+      env: TG_SUMMARY_PER_UNIT
+    - name: --tf-forward-stdout
+      takes_value: false
+      description: If specified, the output of OpenTofu/Terraform commands will be printed as is, without
+        being integrated into the Terragrunt log.
+      env: TG_TF_FORWARD_STDOUT
+    - name: --tf-path
+      takes_value: true
+      description: Path to the OpenTofu/Terraform binary. Default is tofu (on PATH).
+      env: TG_TF_PATH
+    - name: --use-partial-parse-config-cache
+      takes_value: false
+      description: Enables caching of includes during partial parsing operations. Will also be used for
+        the --iam-role option if provided.
+      env: TG_USE_PARTIAL_PARSE_CONFIG_CACHE
+    - name: --version-manager-file-name
+      takes_value: true
+      description: File names used during the computation of the cache key for the version manager files.
+      env: TG_VERSION_MANAGER_FILE_NAME
+    delegation:
+      target: OpenTofu/Terraform
+      usage: terragrunt run [options] -- <tofu/terraform command>
+      commands:
+      - name: apply
+        description: Create or update infrastructure.
+      - name: console
+        description: Try OpenTofu/Terraform expressions at an interactive command prompt.
+      - name: destroy
+        description: Destroy previously-created infrastructure.
+      - name: fmt
+        description: Reformat your configuration in the standard style.
+      - name: get
+        description: Install or upgrade remote OpenTofu/Terraform modules.
+      - name: graph
+        description: Generate a Graphviz graph of the steps in an operation.
+      - name: import
+        description: Associate existing infrastructure with a OpenTofu/Terraform resource.
+      - name: init
+        description: Prepare your working directory for other commands.
+      - name: login
+        description: Obtain and save credentials for a remote host.
+      - name: logout
+        description: Remove locally-stored credentials for a remote host.
+      - name: metadata
+        description: Metadata related commands.
+      - name: output
+        description: Show output values from your root module.
+      - name: plan
+        description: Show changes required by the current configuration.
+      - name: providers
+        description: Show the providers required for this configuration.
+      - name: refresh
+        description: Update the state to match remote systems.
+      - name: show
+        description: Show the current state or a saved plan.
+      - name: taint
+        description: Mark a resource instance as not fully functional.
+      - name: test
+        description: Execute integration tests for OpenTofu/Terraform modules.
+      - name: version
+        description: Show the current OpenTofu/Terraform version.
+      - name: validate
+        description: Check whether the configuration is valid.
+      - name: untaint
+        description: Remove the 'tainted' state from a resource instance.
+      - name: workspace
+        description: Workspace management.
+      - name: force-unlock
+        description: Release a stuck lock on the current workspace.
+      - name: state
+        description: Advanced state management.
+  stack:
+    category: Main commands
+    description: Terragrunt stack commands.
+    usage: terragrunt stack <command>
+    commands:
+      generate:
+        category: Commands
+        description: Generate a stack from a terragrunt.stack.hcl file
+        usage: terragrunt stack generate [options]
+        options:
+        - name: --auth-provider-cmd
+          takes_value: true
+          description: Run the provided command and arguments to authenticate Terragrunt dynamically when
+            necessary.
+          env: TG_AUTH_PROVIDER_CMD
+        - name: --backend-bootstrap
+          takes_value: false
+          description: Automatically bootstrap backend infrastructure before attempting to use it.
+          env: TG_BACKEND_BOOTSTRAP
+        - name: --backend-require-bootstrap
+          takes_value: false
+          description: When this flag is set Terragrunt will fail if the remote state bucket needs to
+            be created.
+          env: TG_BACKEND_REQUIRE_BOOTSTRAP
+        - name: --cas-clone-depth
+          takes_value: true
+          description: When using CAS, pass this value to git clone --depth (default 1; -1 clones full
+            history). For negative values use --cas-clone-depth=-1 so the dash doesn't result in the value
+            being parsed as a flag.
+          env: TG_CAS_CLONE_DEPTH
+        - name: --config
+          takes_value: true
+          description: The path to the Terragrunt config file. Default is terragrunt.hcl.
+          env: TG_CONFIG
+        - name: --dependency-fetch-output-from-state
+          takes_value: false
+          description: Enable the dependency-fetch-output-from-state experiment to fetch dependency output
+            directly from the state file instead of using tofu/terraform output.
+          env: TG_DEPENDENCY_FETCH_OUTPUT_FROM_STATE
+        - name: --destroy-dependencies-check
+          takes_value: false
+          description: When this flag is set, Terragrunt will check for dependent units when destroying.
+          env: TG_DESTROY_DEPENDENCIES_CHECK
+        - name: --disable-bucket-update
+          takes_value: false
+          description: When this flag is set Terragrunt will not update the remote state bucket.
+          env: TG_DISABLE_BUCKET_UPDATE
+        - name: --download-dir
+          takes_value: true
+          description: The path to download OpenTofu/Terraform modules into. Default is .terragrunt-cache
+            in the working directory.
+          env: TG_DOWNLOAD_DIR
+        - name: --fail-fast
+          takes_value: false
+          description: Fail immediately if any unit fails, rather than continuing to process remaining
+            units.
+          env: TG_FAIL_FAST
+        - name: --feature
+          takes_value: true
+          description: Set feature flags for the HCL code.
+          env: TG_FEATURE
+        - name: --filter
+          takes_value: true
+          description: Filter components using filter syntax. Can be specified multiple times for union
+            (OR) semantics.
+          env: TG_FILTER
+        - name: --filter-affected
+          takes_value: false
+          description: Filter components affected by changes between main and HEAD. Equivalent to --filter=[main...HEAD].
+          env: TG_FILTER_AFFECTED
+        - name: --filter-allow-destroy
+          takes_value: false
+          description: Allow destroy runs when using Git-based filters.
+          env: TG_FILTER_ALLOW_DESTROY
+        - name: --filters-file
+          takes_value: true
+          description: Path to a file containing filter queries, one per line. Default is .terragrunt-filters.
+          env: TG_FILTERS_FILE
+        - name: --graph-root
+          takes_value: true
+          description: Root directory from where to build graph dependencies.
+          env: TG_GRAPH_ROOT
+        - name: --iam-assume-role
+          takes_value: true
+          description: Assume the specified IAM role before executing OpenTofu/Terraform.
+          env: TG_IAM_ASSUME_ROLE
+        - name: --iam-assume-role-duration
+          takes_value: true
+          description: Session duration for IAM Assume Role session.
+          env: TG_IAM_ASSUME_ROLE_DURATION
+        - name: --iam-assume-role-session-name
+          takes_value: true
+          description: Name for the IAM Assumed Role session.
+          env: TG_IAM_ASSUME_ROLE_SESSION_NAME
+        - name: --iam-assume-role-web-identity-token
+          takes_value: true
+          description: For AssumeRoleWithWebIdentity, the WebIdentity token.
+          env: TG_IAM_ASSUME_ROLE_WEB_IDENTITY_TOKEN
+        - name: --inputs-debug
+          takes_value: false
+          description: Write debug.tfvars to working folder to help root-cause issues.
+          env: TG_INPUTS_DEBUG
+        - name: --json-out-dir
+          takes_value: true
+          description: Directory to store json plan files.
+          env: TG_JSON_OUT_DIR
+        - name: --no-auto-approve
+          takes_value: false
+          description: Don't automatically append '-auto-approve' to the underlying OpenTofu/Terraform
+            commands run with 'run --all'.
+          env: TG_NO_AUTO_APPROVE
+        - name: --no-auto-init
+          takes_value: false
+          description: Don't automatically run 'terraform/tofu init' during other terragrunt commands.
+            You must run 'terragrunt init' manually.
+          env: TG_NO_AUTO_INIT
+        - name: --no-auto-provider-cache-dir
+          takes_value: false
+          description: Disable the auto-provider-cache-dir feature even when the experiment is enabled.
+          env: TG_NO_AUTO_PROVIDER_CACHE_DIR
+        - name: --no-auto-retry
+          takes_value: false
+          description: Don't automatically re-run command in case of transient errors.
+          env: TG_NO_AUTO_RETRY
+        - name: --no-cas
+          takes_value: false
+          description: Disable the CAS (Content Addressable Storage) feature even when the experiment
+            is enabled.
+          env: TG_NO_CAS
+        - name: --no-discovery-auth-provider-cmd
+          takes_value: false
+          description: Skip running --auth-provider-cmd during the discovery phase. Requires the 'opt-out-auth'
+            experiment.
+          env: TG_NO_DISCOVERY_AUTH_PROVIDER_CMD
+        - name: --no-filters-file
+          takes_value: false
+          description: Disable automatic reading of .terragrunt-filters file.
+          env: TG_NO_FILTERS_FILE
+        - name: --no-stack-generate
+          takes_value: false
+          description: Disable automatic stack regeneration before running the command.
+          env: TG_NO_STACK_GENERATE
+        - name: --out-dir
+          takes_value: true
+          description: Directory to store plan files.
+          env: TG_OUT_DIR
+        - name: --parallelism
+          takes_value: true
+          description: Parallelism for --all commands.
+          env: TG_PARALLELISM
+        - name: --provider-cache
+          takes_value: false
+          description: Enables Terragrunt's provider caching.
+          env: TG_PROVIDER_CACHE
+        - name: --provider-cache-dir
+          takes_value: true
+          description: The path to the Terragrunt provider cache directory. By default, 'terragrunt/providers'
+            folder in the user cache directory.
+          env: TG_PROVIDER_CACHE_DIR
+        - name: --provider-cache-hostname
+          takes_value: true
+          description: The hostname of the Terragrunt Provider Cache server. By default, 'localhost'.
+          env: TG_PROVIDER_CACHE_HOSTNAME
+        - name: --provider-cache-port
+          takes_value: true
+          description: The port of the Terragrunt Provider Cache server. By default, assigned automatically.
+          env: TG_PROVIDER_CACHE_PORT
+        - name: --provider-cache-registry-names
+          takes_value: true
+          description: The list of remote registries to cached by Terragrunt Provider Cache server. By
+            default, 'registry.terraform.io', 'registry.opentofu.org'.
+          env: TG_PROVIDER_CACHE_REGISTRY_NAMES
+        - name: --provider-cache-token
+          takes_value: true
+          description: The token for authentication to the Terragrunt Provider Cache server. By default,
+            assigned automatically.
+          env: TG_PROVIDER_CACHE_TOKEN
+        - name: --queue-ignore-dag-order
+          takes_value: false
+          description: Ignore DAG order for --all commands.
+          env: TG_QUEUE_IGNORE_DAG_ORDER
+        - name: --queue-ignore-errors
+          takes_value: false
+          description: Continue processing Units even if a dependency fails.
+          env: TG_QUEUE_IGNORE_ERRORS
+        - name: --report-file
+          takes_value: true
+          description: Path to generate report file in.
+          env: TG_REPORT_FILE
+        - name: --report-format
+          takes_value: true
+          description: Format of the report file.
+          env: TG_REPORT_FORMAT
+        - name: --report-schema-file
+          takes_value: true
+          description: Path to generate report schema file in.
+          env: TG_REPORT_SCHEMA_FILE
+        - name: --source
+          takes_value: true
+          description: Download OpenTofu/Terraform configurations from the specified source into a temporary
+            folder, and run Terraform in that temporary folder.
+          env: TG_SOURCE
+        - name: --source-map
+          takes_value: true
+          description: Replace any source URL (including the source URL of a config pulled in with dependency
+            blocks) that has root source with dest.
+          env: TG_SOURCE_MAP
+        - name: --source-update
+          takes_value: false
+          description: Delete the contents of the temporary folder to clear out any old, cached source
+            code before downloading new source code into it.
+          env: TG_SOURCE_UPDATE
+        - name: --summary-disable
+          takes_value: false
+          description: Disable the summary output at the end of a run.
+          env: TG_SUMMARY_DISABLE
+        - name: --summary-per-unit
+          takes_value: false
+          description: Show duration information for each unit in the summary output.
+          env: TG_SUMMARY_PER_UNIT
+        - name: --tf-forward-stdout
+          takes_value: false
+          description: If specified, the output of OpenTofu/Terraform commands will be printed as is,
+            without being integrated into the Terragrunt log.
+          env: TG_TF_FORWARD_STDOUT
+        - name: --tf-path
+          takes_value: true
+          description: Path to the OpenTofu/Terraform binary. Default is tofu (on PATH).
+          env: TG_TF_PATH
+        - name: --use-partial-parse-config-cache
+          takes_value: false
+          description: Enables caching of includes during partial parsing operations. Will also be used
+            for the --iam-role option if provided.
+          env: TG_USE_PARTIAL_PARSE_CONFIG_CACHE
+        - name: --version-manager-file-name
+          takes_value: true
+          description: File names used during the computation of the cache key for the version manager
+            files.
+          env: TG_VERSION_MANAGER_FILE_NAME
+      run:
+        category: Commands
+        description: Run a command on the stack generated from the current directory
+        usage: terragrunt stack run [options]
+        options:
+        - name: --auth-provider-cmd
+          takes_value: true
+          description: Run the provided command and arguments to authenticate Terragrunt dynamically when
+            necessary.
+          env: TG_AUTH_PROVIDER_CMD
+        - name: --backend-bootstrap
+          takes_value: false
+          description: Automatically bootstrap backend infrastructure before attempting to use it.
+          env: TG_BACKEND_BOOTSTRAP
+        - name: --backend-require-bootstrap
+          takes_value: false
+          description: When this flag is set Terragrunt will fail if the remote state bucket needs to
+            be created.
+          env: TG_BACKEND_REQUIRE_BOOTSTRAP
+        - name: --cas-clone-depth
+          takes_value: true
+          description: When using CAS, pass this value to git clone --depth (default 1; -1 clones full
+            history). For negative values use --cas-clone-depth=-1 so the dash doesn't result in the value
+            being parsed as a flag.
+          env: TG_CAS_CLONE_DEPTH
+        - name: --config
+          takes_value: true
+          description: The path to the Terragrunt config file. Default is terragrunt.hcl.
+          env: TG_CONFIG
+        - name: --dependency-fetch-output-from-state
+          takes_value: false
+          description: Enable the dependency-fetch-output-from-state experiment to fetch dependency output
+            directly from the state file instead of using tofu/terraform output.
+          env: TG_DEPENDENCY_FETCH_OUTPUT_FROM_STATE
+        - name: --destroy-dependencies-check
+          takes_value: false
+          description: When this flag is set, Terragrunt will check for dependent units when destroying.
+          env: TG_DESTROY_DEPENDENCIES_CHECK
+        - name: --disable-bucket-update
+          takes_value: false
+          description: When this flag is set Terragrunt will not update the remote state bucket.
+          env: TG_DISABLE_BUCKET_UPDATE
+        - name: --download-dir
+          takes_value: true
+          description: The path to download OpenTofu/Terraform modules into. Default is .terragrunt-cache
+            in the working directory.
+          env: TG_DOWNLOAD_DIR
+        - name: --fail-fast
+          takes_value: false
+          description: Fail immediately if any unit fails, rather than continuing to process remaining
+            units.
+          env: TG_FAIL_FAST
+        - name: --feature
+          takes_value: true
+          description: Set feature flags for the HCL code.
+          env: TG_FEATURE
+        - name: --filter
+          takes_value: true
+          description: Filter components using filter syntax. Can be specified multiple times for union
+            (OR) semantics.
+          env: TG_FILTER
+        - name: --filter-affected
+          takes_value: false
+          description: Filter components affected by changes between main and HEAD. Equivalent to --filter=[main...HEAD].
+          env: TG_FILTER_AFFECTED
+        - name: --filter-allow-destroy
+          takes_value: false
+          description: Allow destroy runs when using Git-based filters.
+          env: TG_FILTER_ALLOW_DESTROY
+        - name: --filters-file
+          takes_value: true
+          description: Path to a file containing filter queries, one per line. Default is .terragrunt-filters.
+          env: TG_FILTERS_FILE
+        - name: --graph-root
+          takes_value: true
+          description: Root directory from where to build graph dependencies.
+          env: TG_GRAPH_ROOT
+        - name: --iam-assume-role
+          takes_value: true
+          description: Assume the specified IAM role before executing OpenTofu/Terraform.
+          env: TG_IAM_ASSUME_ROLE
+        - name: --iam-assume-role-duration
+          takes_value: true
+          description: Session duration for IAM Assume Role session.
+          env: TG_IAM_ASSUME_ROLE_DURATION
+        - name: --iam-assume-role-session-name
+          takes_value: true
+          description: Name for the IAM Assumed Role session.
+          env: TG_IAM_ASSUME_ROLE_SESSION_NAME
+        - name: --iam-assume-role-web-identity-token
+          takes_value: true
+          description: For AssumeRoleWithWebIdentity, the WebIdentity token.
+          env: TG_IAM_ASSUME_ROLE_WEB_IDENTITY_TOKEN
+        - name: --inputs-debug
+          takes_value: false
+          description: Write debug.tfvars to working folder to help root-cause issues.
+          env: TG_INPUTS_DEBUG
+        - name: --json-out-dir
+          takes_value: true
+          description: Directory to store json plan files.
+          env: TG_JSON_OUT_DIR
+        - name: --no-auto-approve
+          takes_value: false
+          description: Don't automatically append '-auto-approve' to the underlying OpenTofu/Terraform
+            commands run with 'run --all'.
+          env: TG_NO_AUTO_APPROVE
+        - name: --no-auto-init
+          takes_value: false
+          description: Don't automatically run 'terraform/tofu init' during other terragrunt commands.
+            You must run 'terragrunt init' manually.
+          env: TG_NO_AUTO_INIT
+        - name: --no-auto-provider-cache-dir
+          takes_value: false
+          description: Disable the auto-provider-cache-dir feature even when the experiment is enabled.
+          env: TG_NO_AUTO_PROVIDER_CACHE_DIR
+        - name: --no-auto-retry
+          takes_value: false
+          description: Don't automatically re-run command in case of transient errors.
+          env: TG_NO_AUTO_RETRY
+        - name: --no-cas
+          takes_value: false
+          description: Disable the CAS (Content Addressable Storage) feature even when the experiment
+            is enabled.
+          env: TG_NO_CAS
+        - name: --no-discovery-auth-provider-cmd
+          takes_value: false
+          description: Skip running --auth-provider-cmd during the discovery phase. Requires the 'opt-out-auth'
+            experiment.
+          env: TG_NO_DISCOVERY_AUTH_PROVIDER_CMD
+        - name: --no-filters-file
+          takes_value: false
+          description: Disable automatic reading of .terragrunt-filters file.
+          env: TG_NO_FILTERS_FILE
+        - name: --no-stack-generate
+          takes_value: false
+          description: Disable automatic stack regeneration before running the command.
+          env: TG_NO_STACK_GENERATE
+        - name: --out-dir
+          takes_value: true
+          description: Directory to store plan files.
+          env: TG_OUT_DIR
+        - name: --parallelism
+          takes_value: true
+          description: Parallelism for --all commands.
+          env: TG_PARALLELISM
+        - name: --provider-cache
+          takes_value: false
+          description: Enables Terragrunt's provider caching.
+          env: TG_PROVIDER_CACHE
+        - name: --provider-cache-dir
+          takes_value: true
+          description: The path to the Terragrunt provider cache directory. By default, 'terragrunt/providers'
+            folder in the user cache directory.
+          env: TG_PROVIDER_CACHE_DIR
+        - name: --provider-cache-hostname
+          takes_value: true
+          description: The hostname of the Terragrunt Provider Cache server. By default, 'localhost'.
+          env: TG_PROVIDER_CACHE_HOSTNAME
+        - name: --provider-cache-port
+          takes_value: true
+          description: The port of the Terragrunt Provider Cache server. By default, assigned automatically.
+          env: TG_PROVIDER_CACHE_PORT
+        - name: --provider-cache-registry-names
+          takes_value: true
+          description: The list of remote registries to cached by Terragrunt Provider Cache server. By
+            default, 'registry.terraform.io', 'registry.opentofu.org'.
+          env: TG_PROVIDER_CACHE_REGISTRY_NAMES
+        - name: --provider-cache-token
+          takes_value: true
+          description: The token for authentication to the Terragrunt Provider Cache server. By default,
+            assigned automatically.
+          env: TG_PROVIDER_CACHE_TOKEN
+        - name: --queue-ignore-dag-order
+          takes_value: false
+          description: Ignore DAG order for --all commands.
+          env: TG_QUEUE_IGNORE_DAG_ORDER
+        - name: --queue-ignore-errors
+          takes_value: false
+          description: Continue processing Units even if a dependency fails.
+          env: TG_QUEUE_IGNORE_ERRORS
+        - name: --report-file
+          takes_value: true
+          description: Path to generate report file in.
+          env: TG_REPORT_FILE
+        - name: --report-format
+          takes_value: true
+          description: Format of the report file.
+          env: TG_REPORT_FORMAT
+        - name: --report-schema-file
+          takes_value: true
+          description: Path to generate report schema file in.
+          env: TG_REPORT_SCHEMA_FILE
+        - name: --source
+          takes_value: true
+          description: Download OpenTofu/Terraform configurations from the specified source into a temporary
+            folder, and run Terraform in that temporary folder.
+          env: TG_SOURCE
+        - name: --source-map
+          takes_value: true
+          description: Replace any source URL (including the source URL of a config pulled in with dependency
+            blocks) that has root source with dest.
+          env: TG_SOURCE_MAP
+        - name: --source-update
+          takes_value: false
+          description: Delete the contents of the temporary folder to clear out any old, cached source
+            code before downloading new source code into it.
+          env: TG_SOURCE_UPDATE
+        - name: --summary-disable
+          takes_value: false
+          description: Disable the summary output at the end of a run.
+          env: TG_SUMMARY_DISABLE
+        - name: --summary-per-unit
+          takes_value: false
+          description: Show duration information for each unit in the summary output.
+          env: TG_SUMMARY_PER_UNIT
+        - name: --tf-forward-stdout
+          takes_value: false
+          description: If specified, the output of OpenTofu/Terraform commands will be printed as is,
+            without being integrated into the Terragrunt log.
+          env: TG_TF_FORWARD_STDOUT
+        - name: --tf-path
+          takes_value: true
+          description: Path to the OpenTofu/Terraform binary. Default is tofu (on PATH).
+          env: TG_TF_PATH
+        - name: --use-partial-parse-config-cache
+          takes_value: false
+          description: Enables caching of includes during partial parsing operations. Will also be used
+            for the --iam-role option if provided.
+          env: TG_USE_PARTIAL_PARSE_CONFIG_CACHE
+        - name: --version-manager-file-name
+          takes_value: true
+          description: File names used during the computation of the cache key for the version manager
+            files.
+          env: TG_VERSION_MANAGER_FILE_NAME
+      output:
+        category: Commands
+        description: Run fetch stack output
+        usage: terragrunt stack output [options]
+        options:
+        - name: --auth-provider-cmd
+          takes_value: true
+          description: Run the provided command and arguments to authenticate Terragrunt dynamically when
+            necessary.
+          env: TG_AUTH_PROVIDER_CMD
+        - name: --backend-bootstrap
+          takes_value: false
+          description: Automatically bootstrap backend infrastructure before attempting to use it.
+          env: TG_BACKEND_BOOTSTRAP
+        - name: --backend-require-bootstrap
+          takes_value: false
+          description: When this flag is set Terragrunt will fail if the remote state bucket needs to
+            be created.
+          env: TG_BACKEND_REQUIRE_BOOTSTRAP
+        - name: --cas-clone-depth
+          takes_value: true
+          description: When using CAS, pass this value to git clone --depth (default 1; -1 clones full
+            history). For negative values use --cas-clone-depth=-1 so the dash doesn't result in the value
+            being parsed as a flag.
+          env: TG_CAS_CLONE_DEPTH
+        - name: --config
+          takes_value: true
+          description: The path to the Terragrunt config file. Default is terragrunt.hcl.
+          env: TG_CONFIG
+        - name: --dependency-fetch-output-from-state
+          takes_value: false
+          description: Enable the dependency-fetch-output-from-state experiment to fetch dependency output
+            directly from the state file instead of using tofu/terraform output.
+          env: TG_DEPENDENCY_FETCH_OUTPUT_FROM_STATE
+        - name: --destroy-dependencies-check
+          takes_value: false
+          description: When this flag is set, Terragrunt will check for dependent units when destroying.
+          env: TG_DESTROY_DEPENDENCIES_CHECK
+        - name: --disable-bucket-update
+          takes_value: false
+          description: When this flag is set Terragrunt will not update the remote state bucket.
+          env: TG_DISABLE_BUCKET_UPDATE
+        - name: --download-dir
+          takes_value: true
+          description: The path to download OpenTofu/Terraform modules into. Default is .terragrunt-cache
+            in the working directory.
+          env: TG_DOWNLOAD_DIR
+        - name: --fail-fast
+          takes_value: false
+          description: Fail immediately if any unit fails, rather than continuing to process remaining
+            units.
+          env: TG_FAIL_FAST
+        - name: --feature
+          takes_value: true
+          description: Set feature flags for the HCL code.
+          env: TG_FEATURE
+        - name: --filter
+          takes_value: true
+          description: Filter components using filter syntax. Can be specified multiple times for union
+            (OR) semantics.
+          env: TG_FILTER
+        - name: --filter-affected
+          takes_value: false
+          description: Filter components affected by changes between main and HEAD. Equivalent to --filter=[main...HEAD].
+          env: TG_FILTER_AFFECTED
+        - name: --filter-allow-destroy
+          takes_value: false
+          description: Allow destroy runs when using Git-based filters.
+          env: TG_FILTER_ALLOW_DESTROY
+        - name: --filters-file
+          takes_value: true
+          description: Path to a file containing filter queries, one per line. Default is .terragrunt-filters.
+          env: TG_FILTERS_FILE
+        - name: --format
+          takes_value: true
+          description: 'Stack output format. Valid values are: json, raw'
+          env: TG_FORMAT
+          values:
+          - json
+          - raw
+        - name: --graph-root
+          takes_value: true
+          description: Root directory from where to build graph dependencies.
+          env: TG_GRAPH_ROOT
+        - name: --iam-assume-role
+          takes_value: true
+          description: Assume the specified IAM role before executing OpenTofu/Terraform.
+          env: TG_IAM_ASSUME_ROLE
+        - name: --iam-assume-role-duration
+          takes_value: true
+          description: Session duration for IAM Assume Role session.
+          env: TG_IAM_ASSUME_ROLE_DURATION
+        - name: --iam-assume-role-session-name
+          takes_value: true
+          description: Name for the IAM Assumed Role session.
+          env: TG_IAM_ASSUME_ROLE_SESSION_NAME
+        - name: --iam-assume-role-web-identity-token
+          takes_value: true
+          description: For AssumeRoleWithWebIdentity, the WebIdentity token.
+          env: TG_IAM_ASSUME_ROLE_WEB_IDENTITY_TOKEN
+        - name: --inputs-debug
+          takes_value: false
+          description: Write debug.tfvars to working folder to help root-cause issues.
+          env: TG_INPUTS_DEBUG
+        - name: --json
+          takes_value: false
+          description: Stack output in json format
+        - name: --json-out-dir
+          takes_value: true
+          description: Directory to store json plan files.
+          env: TG_JSON_OUT_DIR
+        - name: --no-auto-approve
+          takes_value: false
+          description: Don't automatically append '-auto-approve' to the underlying OpenTofu/Terraform
+            commands run with 'run --all'.
+          env: TG_NO_AUTO_APPROVE
+        - name: --no-auto-init
+          takes_value: false
+          description: Don't automatically run 'terraform/tofu init' during other terragrunt commands.
+            You must run 'terragrunt init' manually.
+          env: TG_NO_AUTO_INIT
+        - name: --no-auto-provider-cache-dir
+          takes_value: false
+          description: Disable the auto-provider-cache-dir feature even when the experiment is enabled.
+          env: TG_NO_AUTO_PROVIDER_CACHE_DIR
+        - name: --no-auto-retry
+          takes_value: false
+          description: Don't automatically re-run command in case of transient errors.
+          env: TG_NO_AUTO_RETRY
+        - name: --no-cas
+          takes_value: false
+          description: Disable the CAS (Content Addressable Storage) feature even when the experiment
+            is enabled.
+          env: TG_NO_CAS
+        - name: --no-discovery-auth-provider-cmd
+          takes_value: false
+          description: Skip running --auth-provider-cmd during the discovery phase. Requires the 'opt-out-auth'
+            experiment.
+          env: TG_NO_DISCOVERY_AUTH_PROVIDER_CMD
+        - name: --no-filters-file
+          takes_value: false
+          description: Disable automatic reading of .terragrunt-filters file.
+          env: TG_NO_FILTERS_FILE
+        - name: --no-stack-generate
+          takes_value: false
+          description: Disable automatic stack regeneration before running the command.
+          env: TG_NO_STACK_GENERATE
+        - name: --out-dir
+          takes_value: true
+          description: Directory to store plan files.
+          env: TG_OUT_DIR
+        - name: --parallelism
+          takes_value: true
+          description: Parallelism for --all commands.
+          env: TG_PARALLELISM
+        - name: --provider-cache
+          takes_value: false
+          description: Enables Terragrunt's provider caching.
+          env: TG_PROVIDER_CACHE
+        - name: --provider-cache-dir
+          takes_value: true
+          description: The path to the Terragrunt provider cache directory. By default, 'terragrunt/providers'
+            folder in the user cache directory.
+          env: TG_PROVIDER_CACHE_DIR
+        - name: --provider-cache-hostname
+          takes_value: true
+          description: The hostname of the Terragrunt Provider Cache server. By default, 'localhost'.
+          env: TG_PROVIDER_CACHE_HOSTNAME
+        - name: --provider-cache-port
+          takes_value: true
+          description: The port of the Terragrunt Provider Cache server. By default, assigned automatically.
+          env: TG_PROVIDER_CACHE_PORT
+        - name: --provider-cache-registry-names
+          takes_value: true
+          description: The list of remote registries to cached by Terragrunt Provider Cache server. By
+            default, 'registry.terraform.io', 'registry.opentofu.org'.
+          env: TG_PROVIDER_CACHE_REGISTRY_NAMES
+        - name: --provider-cache-token
+          takes_value: true
+          description: The token for authentication to the Terragrunt Provider Cache server. By default,
+            assigned automatically.
+          env: TG_PROVIDER_CACHE_TOKEN
+        - name: --queue-ignore-dag-order
+          takes_value: false
+          description: Ignore DAG order for --all commands.
+          env: TG_QUEUE_IGNORE_DAG_ORDER
+        - name: --queue-ignore-errors
+          takes_value: false
+          description: Continue processing Units even if a dependency fails.
+          env: TG_QUEUE_IGNORE_ERRORS
+        - name: --raw
+          takes_value: false
+          description: Stack output in raw format
+        - name: --report-file
+          takes_value: true
+          description: Path to generate report file in.
+          env: TG_REPORT_FILE
+        - name: --report-format
+          takes_value: true
+          description: Format of the report file.
+          env: TG_REPORT_FORMAT
+        - name: --report-schema-file
+          takes_value: true
+          description: Path to generate report schema file in.
+          env: TG_REPORT_SCHEMA_FILE
+        - name: --source
+          takes_value: true
+          description: Download OpenTofu/Terraform configurations from the specified source into a temporary
+            folder, and run Terraform in that temporary folder.
+          env: TG_SOURCE
+        - name: --source-map
+          takes_value: true
+          description: Replace any source URL (including the source URL of a config pulled in with dependency
+            blocks) that has root source with dest.
+          env: TG_SOURCE_MAP
+        - name: --source-update
+          takes_value: false
+          description: Delete the contents of the temporary folder to clear out any old, cached source
+            code before downloading new source code into it.
+          env: TG_SOURCE_UPDATE
+        - name: --summary-disable
+          takes_value: false
+          description: Disable the summary output at the end of a run.
+          env: TG_SUMMARY_DISABLE
+        - name: --summary-per-unit
+          takes_value: false
+          description: Show duration information for each unit in the summary output.
+          env: TG_SUMMARY_PER_UNIT
+        - name: --tf-forward-stdout
+          takes_value: false
+          description: If specified, the output of OpenTofu/Terraform commands will be printed as is,
+            without being integrated into the Terragrunt log.
+          env: TG_TF_FORWARD_STDOUT
+        - name: --tf-path
+          takes_value: true
+          description: Path to the OpenTofu/Terraform binary. Default is tofu (on PATH).
+          env: TG_TF_PATH
+        - name: --use-partial-parse-config-cache
+          takes_value: false
+          description: Enables caching of includes during partial parsing operations. Will also be used
+            for the --iam-role option if provided.
+          env: TG_USE_PARTIAL_PARSE_CONFIG_CACHE
+        - name: --version-manager-file-name
+          takes_value: true
+          description: File names used during the computation of the cache key for the version manager
+            files.
+          env: TG_VERSION_MANAGER_FILE_NAME
+      clean:
+        category: Commands
+        description: Clean the stack generated from the current directory
+        usage: terragrunt stack clean
+  catalog:
+    category: Catalog commands
+    description: Launch the user interface for searching and managing your module catalog.
+    usage: terragrunt catalog [options]
+    options:
+    - name: --ignore-file
+      takes_value: true
+      description: Path to an additional ignore file layered on top of a repo's .terragrunt-catalog-ignore
+        during discovery.
+      env: TG_IGNORE_FILE
+    - name: --no-hooks
+      takes_value: false
+      description: Disable hooks when using boilerplate templates.
+      env: TG_NO_HOOKS
+    - name: --no-include-root
+      takes_value: false
+      description: Do not include root unit in scaffolding done by catalog.
+      env: TG_NO_INCLUDE_ROOT
+    - name: --no-shell
+      takes_value: false
+      description: Disable shell commands when using boilerplate templates.
+      env: TG_NO_SHELL
+    - name: --root-file-name
+      takes_value: true
+      description: Name of the root Terragrunt configuration file, if used.
+      env: TG_ROOT_FILE_NAME
+  scaffold:
+    category: Catalog commands
+    description: Scaffold a new Terragrunt module.
+    usage: terragrunt scaffold [options]
+    options:
+    - name: --backend-bootstrap
+      takes_value: false
+      description: Automatically bootstrap backend infrastructure before attempting to use it.
+      env: TG_BACKEND_BOOTSTRAP
+    - name: --backend-require-bootstrap
+      takes_value: false
+      description: When this flag is set Terragrunt will fail if the remote state bucket needs to be created.
+      env: TG_BACKEND_REQUIRE_BOOTSTRAP
+    - name: --disable-bucket-update
+      takes_value: false
+      description: When this flag is set Terragrunt will not update the remote state bucket.
+      env: TG_DISABLE_BUCKET_UPDATE
+    - name: --feature
+      takes_value: true
+      description: Set feature flags for the HCL code.
+      env: TG_FEATURE
+    - name: --no-dependency-prompt
+      takes_value: false
+      description: Do not prompt for confirmation to include dependencies.
+      env: TG_NO_DEPENDENCY_PROMPT
+    - name: --no-hooks
+      takes_value: false
+      description: Disable hooks when using boilerplate templates.
+      env: TG_NO_HOOKS
+    - name: --no-include-root
+      takes_value: false
+      description: Do not include root unit in scaffolding done by catalog.
+      env: TG_NO_INCLUDE_ROOT
+    - name: --no-shell
+      takes_value: false
+      description: Disable shell commands when using boilerplate templates.
+      env: TG_NO_SHELL
+    - name: --output-folder
+      takes_value: true
+      description: Output folder for scaffold output.
+    - name: --root-file-name
+      takes_value: true
+      description: Name of the root Terragrunt configuration file, if used.
+      env: TG_ROOT_FILE_NAME
+    - name: --var
+      takes_value: true
+      description: Variables for usage in scaffolding.
+      env: TG_VAR
+    - name: --var-file
+      takes_value: true
+      description: Files with variables to be used in unit scaffolding.
+      env: TG_VAR_FILE
+  find:
+    aliases:
+    - fd
+    category: Discovery commands
+    description: Find relevant Terragrunt configurations.
+    usage: terragrunt find [options]
+    options:
+    - name: --backend-bootstrap
+      takes_value: false
+      description: Automatically bootstrap backend infrastructure before attempting to use it.
+      env: TG_BACKEND_BOOTSTRAP
+    - name: --backend-require-bootstrap
+      takes_value: false
+      description: When this flag is set Terragrunt will fail if the remote state bucket needs to be created.
+      env: TG_BACKEND_REQUIRE_BOOTSTRAP
+    - name: --dag
+      takes_value: false
+      description: Use DAG mode to sort and group output.
+      env: TG_DAG
+    - name: --dependencies
+      takes_value: false
+      description: Include dependencies in the results (only when using --format=json).
+      env: TG_DEPENDENCIES
+    - name: --disable-bucket-update
+      takes_value: false
+      description: When this flag is set Terragrunt will not update the remote state bucket.
+      env: TG_DISABLE_BUCKET_UPDATE
+    - name: --exclude
+      takes_value: false
+      description: Display exclude configurations in the results (only when using --format=json).
+      env: TG_EXCLUDE
+    - name: --feature
+      takes_value: true
+      description: Set feature flags for the HCL code.
+      env: TG_FEATURE
+    - name: --filter
+      takes_value: true
+      description: Filter components using filter syntax. Can be specified multiple times for union (OR)
+        semantics.
+      env: TG_FILTER
+    - name: --filter-affected
+      takes_value: false
+      description: Filter components affected by changes between main and HEAD. Equivalent to --filter=[main...HEAD].
+      env: TG_FILTER_AFFECTED
+    - name: --filter-allow-destroy
+      takes_value: false
+      description: Allow destroy runs when using Git-based filters.
+      env: TG_FILTER_ALLOW_DESTROY
+    - name: --filters-file
+      takes_value: true
+      description: Path to a file containing filter queries, one per line. Default is .terragrunt-filters.
+      env: TG_FILTERS_FILE
+    - name: --format
+      takes_value: true
+      description: 'Output format for find results. Valid values: text, json.'
+      default: text
+      env: TG_FORMAT
+      values:
+      - text
+      - json
+    - name: --include
+      takes_value: false
+      description: Display include configurations in the results (only when using --format=json).
+      env: TG_INCLUDE
+    - name: --json
+      takes_value: false
+      description: Output in JSON format (equivalent to --format=json).
+      aliases:
+      - -j
+      env: TG_JSON
+    - name: --no-discovery-auth-provider-cmd
+      takes_value: false
+      description: Skip running --auth-provider-cmd during the discovery phase. Requires the 'opt-out-auth'
+        experiment.
+      env: TG_NO_DISCOVERY_AUTH_PROVIDER_CMD
+    - name: --no-filters-file
+      takes_value: false
+      description: Disable automatic reading of .terragrunt-filters file.
+      env: TG_NO_FILTERS_FILE
+    - name: --no-hidden
+      takes_value: false
+      description: Exclude hidden directories from find results.
+      env: TG_NO_HIDDEN
+    - name: --queue-construct-as
+      takes_value: true
+      description: Construct the queue as if a specific command was run.
+      aliases:
+      - --as
+      env: TG_QUEUE_CONSTRUCT_AS
+    - name: --reading
+      takes_value: false
+      description: Include the list of files that are read by components in the results (only when using
+        --format=json).
+      env: TG_READING
+  list:
+    aliases:
+    - ls
+    category: Discovery commands
+    description: List relevant Terragrunt configurations.
+    usage: terragrunt list [options]
+    options:
+    - name: --backend-bootstrap
+      takes_value: false
+      description: Automatically bootstrap backend infrastructure before attempting to use it.
+      env: TG_LIST_BACKEND_BOOTSTRAP
+    - name: --backend-require-bootstrap
+      takes_value: false
+      description: When this flag is set Terragrunt will fail if the remote state bucket needs to be created.
+      env: TG_LIST_BACKEND_REQUIRE_BOOTSTRAP
+    - name: --dag
+      takes_value: false
+      description: Use DAG mode to sort and group output.
+      env: TG_LIST_DAG
+    - name: --dependencies
+      takes_value: false
+      description: Include dependencies in list results (only when using --long).
+      env: TG_LIST_DEPENDENCIES
+    - name: --disable-bucket-update
+      takes_value: false
+      description: When this flag is set Terragrunt will not update the remote state bucket.
+      env: TG_LIST_DISABLE_BUCKET_UPDATE
+    - name: --feature
+      takes_value: true
+      description: Set feature flags for the HCL code.
+      env: TG_LIST_FEATURE
+    - name: --filter
+      takes_value: true
+      description: Filter components using filter syntax. Can be specified multiple times for union (OR)
+        semantics.
+      env: TG_FILTER
+    - name: --filter-affected
+      takes_value: false
+      description: Filter components affected by changes between main and HEAD. Equivalent to --filter=[main...HEAD].
+      env: TG_FILTER_AFFECTED
+    - name: --filter-allow-destroy
+      takes_value: false
+      description: Allow destroy runs when using Git-based filters.
+      env: TG_FILTER_ALLOW_DESTROY
+    - name: --filters-file
+      takes_value: true
+      description: Path to a file containing filter queries, one per line. Default is .terragrunt-filters.
+      env: TG_FILTERS_FILE
+    - name: --format
+      takes_value: true
+      description: 'Output format for list results. Valid values: text, tree, long, dot.'
+      default: text
+      env: TG_LIST_FORMAT
+      values:
+      - text
+      - tree
+      - long
+      - dot
+    - name: --long
+      takes_value: false
+      description: Output in long format (equivalent to --format=long).
+      aliases:
+      - -l
+      env: TG_LIST_LONG
+    - name: --no-discovery-auth-provider-cmd
+      takes_value: false
+      description: Skip running --auth-provider-cmd during the discovery phase. Requires the 'opt-out-auth'
+        experiment.
+      env: TG_LIST_NO_DISCOVERY_AUTH_PROVIDER_CMD
+    - name: --no-filters-file
+      takes_value: false
+      description: Disable automatic reading of .terragrunt-filters file.
+      env: TG_NO_FILTERS_FILE
+    - name: --no-hidden
+      takes_value: false
+      description: Exclude hidden directories from list results.
+      env: TG_LIST_NO_HIDDEN
+    - name: --queue-construct-as
+      takes_value: true
+      description: Construct the queue as if a specific command was run.
+      aliases:
+      - --as
+      env: TG_LIST_QUEUE_CONSTRUCT_AS
+    - name: --tree
+      takes_value: false
+      description: Output in tree format (equivalent to --format=tree).
+      aliases:
+      - -T
+      env: TG_LIST_TREE
+  dag:
+    category: Configuration commands
+    description: Interact with the Directed Acyclic Graph (DAG).
+    usage: terragrunt dag <command>
+    commands:
+      graph:
+        category: Commands
+        description: Graph the Directed Acyclic Graph (DAG) in DOT language. Alias for 'list --format=dot
+          --dag --dependencies --external'.
+        usage: terragrunt dag graph
+        options:
+        - name: --backend-bootstrap
+          takes_value: false
+          description: Automatically bootstrap backend infrastructure before attempting to use it.
+          env: TG_BACKEND_BOOTSTRAP
+        - name: --backend-require-bootstrap
+          takes_value: false
+          description: When this flag is set Terragrunt will fail if the remote state bucket needs to
+            be created.
+          env: TG_BACKEND_REQUIRE_BOOTSTRAP
+        - name: --disable-bucket-update
+          takes_value: false
+          description: When this flag is set Terragrunt will not update the remote state bucket.
+          env: TG_DISABLE_BUCKET_UPDATE
+        - name: --feature
+          takes_value: true
+          description: Set feature flags for the HCL code.
+          env: TG_FEATURE
+        - name: --filter
+          takes_value: true
+          description: Filter components using filter syntax. Can be specified multiple times for union
+            (OR) semantics.
+          env: TG_FILTER
+        - name: --filter-affected
+          takes_value: false
+          description: Filter components affected by changes between main and HEAD. Equivalent to --filter=[main...HEAD].
+          env: TG_FILTER_AFFECTED
+        - name: --filter-allow-destroy
+          takes_value: false
+          description: Allow destroy runs when using Git-based filters.
+          env: TG_FILTER_ALLOW_DESTROY
+        - name: --filters-file
+          takes_value: true
+          description: Path to a file containing filter queries, one per line. Default is .terragrunt-filters.
+          env: TG_FILTERS_FILE
+        - name: --no-filters-file
+          takes_value: false
+          description: Disable automatic reading of .terragrunt-filters file.
+          env: TG_NO_FILTERS_FILE
+        - name: --queue-ignore-dag-order
+          takes_value: false
+          description: Ignore DAG order for --all commands.
+          env: TG_QUEUE_IGNORE_DAG_ORDER
+        - name: --queue-ignore-errors
+          takes_value: false
+          description: Continue processing Units even if a dependency fails.
+          env: TG_QUEUE_IGNORE_ERRORS
+  hcl:
+    category: Configuration commands
+    description: Interact with HCL files.
+    usage: terragrunt hcl <command>
+    commands:
+      format:
+        aliases:
+        - fmt
+        category: Commands
+        description: Recursively find HashiCorp Configuration Language (HCL) files and rewrite them into
+          a canonical format.
+        usage: terragrunt hcl format [options]
+        options:
+        - name: --check
+          takes_value: false
+          description: Return a status code of zero when all files are formatted correctly, and a status
+            code of one when they aren't.
+          env: TG_CHECK
+        - name: --diff
+          takes_value: false
+          description: Print diff between original and modified file versions.
+          env: TG_DIFF
+        - name: --exclude-dir
+          takes_value: true
+          description: Skip HCL formatting in given directories.
+          env: TG_EXCLUDE_DIR
+        - name: --file
+          takes_value: true
+          description: The path to a single HCL file that the command should run on.
+          env: TG_FILE
+        - name: --filter
+          takes_value: true
+          description: Filter components using filter syntax. Can be specified multiple times for union
+            (OR) semantics.
+          env: TG_FILTER
+        - name: --filter-affected
+          takes_value: false
+          description: Filter components affected by changes between main and HEAD. Equivalent to --filter=[main...HEAD].
+          env: TG_FILTER_AFFECTED
+        - name: --filter-allow-destroy
+          takes_value: false
+          description: Allow destroy runs when using Git-based filters.
+          env: TG_FILTER_ALLOW_DESTROY
+        - name: --filters-file
+          takes_value: true
+          description: Path to a file containing filter queries, one per line. Default is .terragrunt-filters.
+          env: TG_FILTERS_FILE
+        - name: --no-filters-file
+          takes_value: false
+          description: Disable automatic reading of .terragrunt-filters file.
+          env: TG_NO_FILTERS_FILE
+        - name: --parallelism
+          takes_value: true
+          description: Parallelism for --all commands.
+          env: TG_PARALLELISM
+        - name: --queue-ignore-dag-order
+          takes_value: false
+          description: Ignore DAG order for --all commands.
+          env: TG_QUEUE_IGNORE_DAG_ORDER
+        - name: --queue-ignore-errors
+          takes_value: false
+          description: Continue processing Units even if a dependency fails.
+          env: TG_QUEUE_IGNORE_ERRORS
+        - name: --stdin
+          takes_value: false
+          description: Format HCL from stdin and print result to stdout.
+          env: TG_STDIN
+      validate:
+        category: Commands
+        description: Recursively find HashiCorp Configuration Language (HCL) files and validate them.
+        usage: terragrunt hcl validate [options]
+        options:
+        - name: --filter
+          takes_value: true
+          description: Filter components using filter syntax. Can be specified multiple times for union
+            (OR) semantics.
+          env: TG_FILTER
+        - name: --filter-affected
+          takes_value: false
+          description: Filter components affected by changes between main and HEAD. Equivalent to --filter=[main...HEAD].
+          env: TG_FILTER_AFFECTED
+        - name: --filter-allow-destroy
+          takes_value: false
+          description: Allow destroy runs when using Git-based filters.
+          env: TG_FILTER_ALLOW_DESTROY
+        - name: --filters-file
+          takes_value: true
+          description: Path to a file containing filter queries, one per line. Default is .terragrunt-filters.
+          env: TG_FILTERS_FILE
+        - name: --inputs
+          takes_value: false
+          description: Checks if the Terragrunt configured inputs align with OpenTofu/Terraform defined
+            variables.
+          env: TG_INPUTS
+        - name: --json
+          takes_value: false
+          description: Format results in JSON format.
+          env: TG_JSON
+        - name: --no-filters-file
+          takes_value: false
+          description: Disable automatic reading of .terragrunt-filters file.
+          env: TG_NO_FILTERS_FILE
+        - name: --queue-ignore-dag-order
+          takes_value: false
+          description: Ignore DAG order for --all commands.
+          env: TG_QUEUE_IGNORE_DAG_ORDER
+        - name: --queue-ignore-errors
+          takes_value: false
+          description: Continue processing Units even if a dependency fails.
+          env: TG_QUEUE_IGNORE_ERRORS
+        - name: --show-config-path
+          takes_value: false
+          description: Emit a list of files with invalid configurations after validating all configurations.
+          env: TG_SHOW_CONFIG_PATH
+        - name: --strict
+          takes_value: false
+          description: Enables strict mode. When used in combination with the --inputs flag, any inputs
+            defined in Terragrunt that are _not_ used in OpenTofu/Terraform will trigger an error.
+          declaration: --strict --inputs
+          env: TG_STRICT
+        - name: --tf-path
+          takes_value: true
+          description: Path to the OpenTofu/Terraform binary. Default is tofu (on PATH).
+          env: TG_TF_PATH
+  info:
+    category: Configuration commands
+    description: List of commands to display Terragrunt settings.
+    usage: terragrunt info <command>
+    commands:
+      strict:
+        category: Commands
+        description: Command associated with strict control settings.
+        usage: terragrunt info strict <command>
+        commands:
+          list:
+            category: Commands
+            description: List the strict control settings.
+            usage: terragrunt info strict list [options] <name>
+            options:
+            - name: --all
+              takes_value: false
+              description: Show all controls, including completed ones.
+              env: TG_ALL
+      print:
+        category: Commands
+        description: Print out a short description of Terragrunt context.
+        usage: terragrunt info print
+        options:
+        - name: --all
+          takes_value: false
+          description: Run the specified command on the stack of units in the current directory.
+          aliases:
+          - -a
+          env: TG_ALL
+        - name: --auth-provider-cmd
+          takes_value: true
+          description: Run the provided command and arguments to authenticate Terragrunt dynamically when
+            necessary.
+          env: TG_AUTH_PROVIDER_CMD
+        - name: --backend-bootstrap
+          takes_value: false
+          description: Automatically bootstrap backend infrastructure before attempting to use it.
+          env: TG_BACKEND_BOOTSTRAP
+        - name: --backend-require-bootstrap
+          takes_value: false
+          description: When this flag is set Terragrunt will fail if the remote state bucket needs to
+            be created.
+          env: TG_BACKEND_REQUIRE_BOOTSTRAP
+        - name: --cas-clone-depth
+          takes_value: true
+          description: When using CAS, pass this value to git clone --depth (default 1; -1 clones full
+            history). For negative values use --cas-clone-depth=-1 so the dash doesn't result in the value
+            being parsed as a flag.
+          env: TG_CAS_CLONE_DEPTH
+        - name: --config
+          takes_value: true
+          description: The path to the Terragrunt config file. Default is terragrunt.hcl.
+          env: TG_CONFIG
+        - name: --dependency-fetch-output-from-state
+          takes_value: false
+          description: Enable the dependency-fetch-output-from-state experiment to fetch dependency output
+            directly from the state file instead of using tofu/terraform output.
+          env: TG_DEPENDENCY_FETCH_OUTPUT_FROM_STATE
+        - name: --destroy-dependencies-check
+          takes_value: false
+          description: When this flag is set, Terragrunt will check for dependent units when destroying.
+          env: TG_DESTROY_DEPENDENCIES_CHECK
+        - name: --disable-bucket-update
+          takes_value: false
+          description: When this flag is set Terragrunt will not update the remote state bucket.
+          env: TG_DISABLE_BUCKET_UPDATE
+        - name: --download-dir
+          takes_value: true
+          description: The path to download OpenTofu/Terraform modules into. Default is .terragrunt-cache
+            in the working directory.
+          env: TG_DOWNLOAD_DIR
+        - name: --fail-fast
+          takes_value: false
+          description: Fail immediately if any unit fails, rather than continuing to process remaining
+            units.
+          env: TG_FAIL_FAST
+        - name: --feature
+          takes_value: true
+          description: Set feature flags for the HCL code.
+          env: TG_FEATURE
+        - name: --filter
+          takes_value: true
+          description: Filter components using filter syntax. Can be specified multiple times for union
+            (OR) semantics.
+          env: TG_FILTER
+        - name: --filter-affected
+          takes_value: false
+          description: Filter components affected by changes between main and HEAD. Equivalent to --filter=[main...HEAD].
+          env: TG_FILTER_AFFECTED
+        - name: --filter-allow-destroy
+          takes_value: false
+          description: Allow destroy runs when using Git-based filters.
+          env: TG_FILTER_ALLOW_DESTROY
+        - name: --filters-file
+          takes_value: true
+          description: Path to a file containing filter queries, one per line. Default is .terragrunt-filters.
+          env: TG_FILTERS_FILE
+        - name: --graph-root
+          takes_value: true
+          description: Root directory from where to build graph dependencies.
+          env: TG_GRAPH_ROOT
+        - name: --iam-assume-role
+          takes_value: true
+          description: Assume the specified IAM role before executing OpenTofu/Terraform.
+          env: TG_IAM_ASSUME_ROLE
+        - name: --iam-assume-role-duration
+          takes_value: true
+          description: Session duration for IAM Assume Role session.
+          env: TG_IAM_ASSUME_ROLE_DURATION
+        - name: --iam-assume-role-session-name
+          takes_value: true
+          description: Name for the IAM Assumed Role session.
+          env: TG_IAM_ASSUME_ROLE_SESSION_NAME
+        - name: --iam-assume-role-web-identity-token
+          takes_value: true
+          description: For AssumeRoleWithWebIdentity, the WebIdentity token.
+          env: TG_IAM_ASSUME_ROLE_WEB_IDENTITY_TOKEN
+        - name: --inputs-debug
+          takes_value: false
+          description: Write debug.tfvars to working folder to help root-cause issues.
+          env: TG_INPUTS_DEBUG
+        - name: --json-out-dir
+          takes_value: true
+          description: Directory to store json plan files.
+          env: TG_JSON_OUT_DIR
+        - name: --no-auto-approve
+          takes_value: false
+          description: Don't automatically append '-auto-approve' to the underlying OpenTofu/Terraform
+            commands run with 'run --all'.
+          env: TG_NO_AUTO_APPROVE
+        - name: --no-auto-init
+          takes_value: false
+          description: Don't automatically run 'terraform/tofu init' during other terragrunt commands.
+            You must run 'terragrunt init' manually.
+          env: TG_NO_AUTO_INIT
+        - name: --no-auto-provider-cache-dir
+          takes_value: false
+          description: Disable the auto-provider-cache-dir feature even when the experiment is enabled.
+          env: TG_NO_AUTO_PROVIDER_CACHE_DIR
+        - name: --no-auto-retry
+          takes_value: false
+          description: Don't automatically re-run command in case of transient errors.
+          env: TG_NO_AUTO_RETRY
+        - name: --no-cas
+          takes_value: false
+          description: Disable the CAS (Content Addressable Storage) feature even when the experiment
+            is enabled.
+          env: TG_NO_CAS
+        - name: --no-discovery-auth-provider-cmd
+          takes_value: false
+          description: Skip running --auth-provider-cmd during the discovery phase. Requires the 'opt-out-auth'
+            experiment.
+          env: TG_NO_DISCOVERY_AUTH_PROVIDER_CMD
+        - name: --no-filters-file
+          takes_value: false
+          description: Disable automatic reading of .terragrunt-filters file.
+          env: TG_NO_FILTERS_FILE
+        - name: --no-stack-generate
+          takes_value: false
+          description: Disable automatic stack regeneration before running the command.
+          env: TG_NO_STACK_GENERATE
+        - name: --out-dir
+          takes_value: true
+          description: Directory to store plan files.
+          env: TG_OUT_DIR
+        - name: --parallelism
+          takes_value: true
+          description: Parallelism for --all commands.
+          env: TG_PARALLELISM
+        - name: --provider-cache
+          takes_value: false
+          description: Enables Terragrunt's provider caching.
+          env: TG_PROVIDER_CACHE
+        - name: --provider-cache-dir
+          takes_value: true
+          description: The path to the Terragrunt provider cache directory. By default, 'terragrunt/providers'
+            folder in the user cache directory.
+          env: TG_PROVIDER_CACHE_DIR
+        - name: --provider-cache-hostname
+          takes_value: true
+          description: The hostname of the Terragrunt Provider Cache server. By default, 'localhost'.
+          env: TG_PROVIDER_CACHE_HOSTNAME
+        - name: --provider-cache-port
+          takes_value: true
+          description: The port of the Terragrunt Provider Cache server. By default, assigned automatically.
+          env: TG_PROVIDER_CACHE_PORT
+        - name: --provider-cache-registry-names
+          takes_value: true
+          description: The list of remote registries to cached by Terragrunt Provider Cache server. By
+            default, 'registry.terraform.io', 'registry.opentofu.org'.
+          env: TG_PROVIDER_CACHE_REGISTRY_NAMES
+        - name: --provider-cache-token
+          takes_value: true
+          description: The token for authentication to the Terragrunt Provider Cache server. By default,
+            assigned automatically.
+          env: TG_PROVIDER_CACHE_TOKEN
+        - name: --queue-ignore-dag-order
+          takes_value: false
+          description: Ignore DAG order for --all commands.
+          env: TG_QUEUE_IGNORE_DAG_ORDER
+        - name: --queue-ignore-errors
+          takes_value: false
+          description: Continue processing Units even if a dependency fails.
+          env: TG_QUEUE_IGNORE_ERRORS
+        - name: --report-file
+          takes_value: true
+          description: Path to generate report file in.
+          env: TG_REPORT_FILE
+        - name: --report-format
+          takes_value: true
+          description: Format of the report file.
+          env: TG_REPORT_FORMAT
+        - name: --report-schema-file
+          takes_value: true
+          description: Path to generate report schema file in.
+          env: TG_REPORT_SCHEMA_FILE
+        - name: --source
+          takes_value: true
+          description: Download OpenTofu/Terraform configurations from the specified source into a temporary
+            folder, and run Terraform in that temporary folder.
+          env: TG_SOURCE
+        - name: --source-map
+          takes_value: true
+          description: Replace any source URL (including the source URL of a config pulled in with dependency
+            blocks) that has root source with dest.
+          env: TG_SOURCE_MAP
+        - name: --source-update
+          takes_value: false
+          description: Delete the contents of the temporary folder to clear out any old, cached source
+            code before downloading new source code into it.
+          env: TG_SOURCE_UPDATE
+        - name: --summary-disable
+          takes_value: false
+          description: Disable the summary output at the end of a run.
+          env: TG_SUMMARY_DISABLE
+        - name: --summary-per-unit
+          takes_value: false
+          description: Show duration information for each unit in the summary output.
+          env: TG_SUMMARY_PER_UNIT
+        - name: --tf-forward-stdout
+          takes_value: false
+          description: If specified, the output of OpenTofu/Terraform commands will be printed as is,
+            without being integrated into the Terragrunt log.
+          env: TG_TF_FORWARD_STDOUT
+        - name: --tf-path
+          takes_value: true
+          description: Path to the OpenTofu/Terraform binary. Default is tofu (on PATH).
+          env: TG_TF_PATH
+        - name: --use-partial-parse-config-cache
+          takes_value: false
+          description: Enables caching of includes during partial parsing operations. Will also be used
+            for the --iam-role option if provided.
+          env: TG_USE_PARTIAL_PARSE_CONFIG_CACHE
+        - name: --version-manager-file-name
+          takes_value: true
+          description: File names used during the computation of the cache key for the version manager
+            files.
+          env: TG_VERSION_MANAGER_FILE_NAME
+  render:
+    category: Configuration commands
+    description: Render the final terragrunt config, with all variables, includes, and functions resolved,
+      in the specified format.
+    usage: terragrunt render [options]
+    options:
+    - name: --all
+      takes_value: false
+      description: Run the specified command on the stack of units in the current directory.
+      aliases:
+      - -a
+      env: TG_RENDER_ALL
+    - name: --auth-provider-cmd
+      takes_value: true
+      description: Run the provided command and arguments to authenticate Terragrunt dynamically when
+        necessary.
+      env: TG_AUTH_PROVIDER_CMD
+    - name: --backend-bootstrap
+      takes_value: false
+      description: Automatically bootstrap backend infrastructure before attempting to use it.
+      env: TG_BACKEND_BOOTSTRAP
+    - name: --backend-require-bootstrap
+      takes_value: false
+      description: When this flag is set Terragrunt will fail if the remote state bucket needs to be created.
+      env: TG_BACKEND_REQUIRE_BOOTSTRAP
+    - name: --cas-clone-depth
+      takes_value: true
+      description: When using CAS, pass this value to git clone --depth (default 1; -1 clones full history).
+        For negative values use --cas-clone-depth=-1 so the dash doesn't result in the value being parsed
+        as a flag.
+      env: TG_CAS_CLONE_DEPTH
+    - name: --config
+      takes_value: true
+      description: The path to the Terragrunt config file. Default is terragrunt.hcl.
+      env: TG_CONFIG
+    - name: --dependency-fetch-output-from-state
+      takes_value: false
+      description: Enable the dependency-fetch-output-from-state experiment to fetch dependency output
+        directly from the state file instead of using tofu/terraform output.
+      env: TG_DEPENDENCY_FETCH_OUTPUT_FROM_STATE
+    - name: --destroy-dependencies-check
+      takes_value: false
+      description: When this flag is set, Terragrunt will check for dependent units when destroying.
+      env: TG_DESTROY_DEPENDENCIES_CHECK
+    - name: --disable-bucket-update
+      takes_value: false
+      description: When this flag is set Terragrunt will not update the remote state bucket.
+      env: TG_DISABLE_BUCKET_UPDATE
+    - name: --download-dir
+      takes_value: true
+      description: The path to download OpenTofu/Terraform modules into. Default is .terragrunt-cache
+        in the working directory.
+      env: TG_DOWNLOAD_DIR
+    - name: --fail-fast
+      takes_value: false
+      description: Fail immediately if any unit fails, rather than continuing to process remaining units.
+      env: TG_FAIL_FAST
+    - name: --feature
+      takes_value: true
+      description: Set feature flags for the HCL code.
+      env: TG_FEATURE
+    - name: --filter
+      takes_value: true
+      description: Filter components using filter syntax. Can be specified multiple times for union (OR)
+        semantics.
+      env: TG_FILTER
+    - name: --filter-affected
+      takes_value: false
+      description: Filter components affected by changes between main and HEAD. Equivalent to --filter=[main...HEAD].
+      env: TG_FILTER_AFFECTED
+    - name: --filter-allow-destroy
+      takes_value: false
+      description: Allow destroy runs when using Git-based filters.
+      env: TG_FILTER_ALLOW_DESTROY
+    - name: --filters-file
+      takes_value: true
+      description: Path to a file containing filter queries, one per line. Default is .terragrunt-filters.
+      env: TG_FILTERS_FILE
+    - name: --format
+      takes_value: true
+      description: 'The output format to render the config in. Currently supports: json'
+      env: TG_RENDER_FORMAT
+      values:
+      - json
+    - name: --graph-root
+      takes_value: true
+      description: Root directory from where to build graph dependencies.
+      env: TG_GRAPH_ROOT
+    - name: --iam-assume-role
+      takes_value: true
+      description: Assume the specified IAM role before executing OpenTofu/Terraform.
+      env: TG_IAM_ASSUME_ROLE
+    - name: --iam-assume-role-duration
+      takes_value: true
+      description: Session duration for IAM Assume Role session.
+      env: TG_IAM_ASSUME_ROLE_DURATION
+    - name: --iam-assume-role-session-name
+      takes_value: true
+      description: Name for the IAM Assumed Role session.
+      env: TG_IAM_ASSUME_ROLE_SESSION_NAME
+    - name: --iam-assume-role-web-identity-token
+      takes_value: true
+      description: For AssumeRoleWithWebIdentity, the WebIdentity token.
+      env: TG_IAM_ASSUME_ROLE_WEB_IDENTITY_TOKEN
+    - name: --inputs-debug
+      takes_value: false
+      description: Write debug.tfvars to working folder to help root-cause issues.
+      env: TG_INPUTS_DEBUG
+    - name: --json
+      takes_value: false
+      description: Render the config in JSON format. Equivalent to --format=json.
+      env: TG_RENDER_JSON
+    - name: --json-out-dir
+      takes_value: true
+      description: Directory to store json plan files.
+      env: TG_JSON_OUT_DIR
+    - name: --no-auto-approve
+      takes_value: false
+      description: Don't automatically append '-auto-approve' to the underlying OpenTofu/Terraform commands
+        run with 'run --all'.
+      env: TG_NO_AUTO_APPROVE
+    - name: --no-auto-init
+      takes_value: false
+      description: Don't automatically run 'terraform/tofu init' during other terragrunt commands. You
+        must run 'terragrunt init' manually.
+      env: TG_NO_AUTO_INIT
+    - name: --no-auto-provider-cache-dir
+      takes_value: false
+      description: Disable the auto-provider-cache-dir feature even when the experiment is enabled.
+      env: TG_NO_AUTO_PROVIDER_CACHE_DIR
+    - name: --no-auto-retry
+      takes_value: false
+      description: Don't automatically re-run command in case of transient errors.
+      env: TG_NO_AUTO_RETRY
+    - name: --no-cas
+      takes_value: false
+      description: Disable the CAS (Content Addressable Storage) feature even when the experiment is enabled.
+      env: TG_NO_CAS
+    - name: --no-discovery-auth-provider-cmd
+      takes_value: false
+      description: Skip running --auth-provider-cmd during the discovery phase. Requires the 'opt-out-auth'
+        experiment.
+      env: TG_NO_DISCOVERY_AUTH_PROVIDER_CMD
+    - name: --no-filters-file
+      takes_value: false
+      description: Disable automatic reading of .terragrunt-filters file.
+      env: TG_NO_FILTERS_FILE
+    - name: --no-stack-generate
+      takes_value: false
+      description: Disable automatic stack regeneration before running the command.
+      env: TG_NO_STACK_GENERATE
+    - name: --out
+      takes_value: true
+      description: The file name that terragrunt should use when rendering the terragrunt.hcl config (next
+        to the unit configuration).
+      env: TG_RENDER_OUT
+    - name: --out-dir
+      takes_value: true
+      description: Directory to store plan files.
+      env: TG_OUT_DIR
+    - name: --parallelism
+      takes_value: true
+      description: Parallelism for --all commands.
+      env: TG_PARALLELISM
+    - name: --provider-cache
+      takes_value: false
+      description: Enables Terragrunt's provider caching.
+      env: TG_PROVIDER_CACHE
+    - name: --provider-cache-dir
+      takes_value: true
+      description: The path to the Terragrunt provider cache directory. By default, 'terragrunt/providers'
+        folder in the user cache directory.
+      env: TG_PROVIDER_CACHE_DIR
+    - name: --provider-cache-hostname
+      takes_value: true
+      description: The hostname of the Terragrunt Provider Cache server. By default, 'localhost'.
+      env: TG_PROVIDER_CACHE_HOSTNAME
+    - name: --provider-cache-port
+      takes_value: true
+      description: The port of the Terragrunt Provider Cache server. By default, assigned automatically.
+      env: TG_PROVIDER_CACHE_PORT
+    - name: --provider-cache-registry-names
+      takes_value: true
+      description: The list of remote registries to cached by Terragrunt Provider Cache server. By default,
+        'registry.terraform.io', 'registry.opentofu.org'.
+      env: TG_PROVIDER_CACHE_REGISTRY_NAMES
+    - name: --provider-cache-token
+      takes_value: true
+      description: The token for authentication to the Terragrunt Provider Cache server. By default, assigned
+        automatically.
+      env: TG_PROVIDER_CACHE_TOKEN
+    - name: --queue-ignore-dag-order
+      takes_value: false
+      description: Ignore DAG order for --all commands.
+      env: TG_QUEUE_IGNORE_DAG_ORDER
+    - name: --queue-ignore-errors
+      takes_value: false
+      description: Continue processing Units even if a dependency fails.
+      env: TG_QUEUE_IGNORE_ERRORS
+    - name: --report-file
+      takes_value: true
+      description: Path to generate report file in.
+      env: TG_REPORT_FILE
+    - name: --report-format
+      takes_value: true
+      description: Format of the report file.
+      env: TG_REPORT_FORMAT
+    - name: --report-schema-file
+      takes_value: true
+      description: Path to generate report schema file in.
+      env: TG_REPORT_SCHEMA_FILE
+    - name: --source
+      takes_value: true
+      description: Download OpenTofu/Terraform configurations from the specified source into a temporary
+        folder, and run Terraform in that temporary folder.
+      env: TG_SOURCE
+    - name: --source-map
+      takes_value: true
+      description: Replace any source URL (including the source URL of a config pulled in with dependency
+        blocks) that has root source with dest.
+      env: TG_SOURCE_MAP
+    - name: --source-update
+      takes_value: false
+      description: Delete the contents of the temporary folder to clear out any old, cached source code
+        before downloading new source code into it.
+      env: TG_SOURCE_UPDATE
+    - name: --summary-disable
+      takes_value: false
+      description: Disable the summary output at the end of a run.
+      env: TG_SUMMARY_DISABLE
+    - name: --summary-per-unit
+      takes_value: false
+      description: Show duration information for each unit in the summary output.
+      env: TG_SUMMARY_PER_UNIT
+    - name: --tf-forward-stdout
+      takes_value: false
+      description: If specified, the output of OpenTofu/Terraform commands will be printed as is, without
+        being integrated into the Terragrunt log.
+      env: TG_TF_FORWARD_STDOUT
+    - name: --tf-path
+      takes_value: true
+      description: Path to the OpenTofu/Terraform binary. Default is tofu (on PATH).
+      env: TG_TF_PATH
+    - name: --use-partial-parse-config-cache
+      takes_value: false
+      description: Enables caching of includes during partial parsing operations. Will also be used for
+        the --iam-role option if provided.
+      env: TG_USE_PARTIAL_PARSE_CONFIG_CACHE
+    - name: --version-manager-file-name
+      takes_value: true
+      description: File names used during the computation of the cache key for the version manager files.
+      env: TG_VERSION_MANAGER_FILE_NAME
+    - name: --with-metadata
+      takes_value: false
+      description: Add metadata to the rendered output file.
+      env: TG_RENDER_WITH_METADATA
+    - name: --write
+      takes_value: false
+      description: Write the rendered config to a file.
+      aliases:
+      - -w
+      env: TG_RENDER_WRITE
+  apply:
+    description: Create or update infrastructure.
+    category: OpenTofu shortcuts
+    shortcut_for: terragrunt run -- apply
+    delegates_to: OpenTofu/Terraform
+  destroy:
+    description: Destroy previously-created infrastructure.
+    category: OpenTofu shortcuts
+    shortcut_for: terragrunt run -- destroy
+    delegates_to: OpenTofu/Terraform
+  force-unlock:
+    description: Release a stuck lock on the current workspace.
+    category: OpenTofu shortcuts
+    shortcut_for: terragrunt run -- force-unlock
+    delegates_to: OpenTofu/Terraform
+  import:
+    description: Associate existing infrastructure with a OpenTofu/Terraform resource.
+    category: OpenTofu shortcuts
+    shortcut_for: terragrunt run -- import
+    delegates_to: OpenTofu/Terraform
+  init:
+    description: Prepare your working directory for other commands.
+    category: OpenTofu shortcuts
+    shortcut_for: terragrunt run -- init
+    delegates_to: OpenTofu/Terraform
+  output:
+    description: Show output values from your root module.
+    category: OpenTofu shortcuts
+    shortcut_for: terragrunt run -- output
+    delegates_to: OpenTofu/Terraform
+  plan:
+    description: Show changes required by the current configuration.
+    category: OpenTofu shortcuts
+    shortcut_for: terragrunt run -- plan
+    delegates_to: OpenTofu/Terraform
+  refresh:
+    description: Update the state to match remote systems.
+    category: OpenTofu shortcuts
+    shortcut_for: terragrunt run -- refresh
+    delegates_to: OpenTofu/Terraform
+  show:
+    description: Show the current state or a saved plan.
+    category: OpenTofu shortcuts
+    shortcut_for: terragrunt run -- show
+    delegates_to: OpenTofu/Terraform
+  state:
+    description: Advanced state management.
+    category: OpenTofu shortcuts
+    shortcut_for: terragrunt run -- state
+    delegates_to: OpenTofu/Terraform
+  test:
+    description: Execute integration tests for OpenTofu/Terraform modules.
+    category: OpenTofu shortcuts
+    shortcut_for: terragrunt run -- test
+    delegates_to: OpenTofu/Terraform
+  validate:
+    description: Check whether the configuration is valid.
+    category: OpenTofu shortcuts
+    shortcut_for: terragrunt run -- validate
+    delegates_to: OpenTofu/Terraform

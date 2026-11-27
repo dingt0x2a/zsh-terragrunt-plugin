@@ -1,0 +1,457 @@
+#compdef terragrunt tg
+
+# Generated from the local Terragrunt 1.0.6 command tree.
+# Terraform/OpenTofu arguments are delegated to their native Zsh completions.
+
+_terragrunt_delegate_tf() {
+  if (( $+functions[_terraform] || $+_comps[terraform] )); then
+    _terraform
+  elif (( $+functions[_tofu] || $+_comps[tofu] )); then
+    _tofu
+  else
+    _default
+  fi
+}
+
+_terragrunt() {
+  local context state state_descr line ret=1
+  typeset -A opt_args
+
+  local -a commands backend_commands stack_commands dag_commands hcl_commands
+  local -a info_commands strict_commands global_options filter_options
+  local -a backend_feature_options queue_options backend_options run_common_options
+
+  commands=(
+    'backend:Interact with OpenTofu/Terraform backend infrastructure'
+    'exec:Execute an arbitrary command'
+    'run:Run an OpenTofu/Terraform command'
+    'stack:Manage Terragrunt stacks'
+    'catalog:Search and manage the module catalog'
+    'scaffold:Scaffold a new Terragrunt module'
+    'find:Find relevant Terragrunt configurations'
+    'fd:Alias for find'
+    'list:List relevant Terragrunt configurations'
+    'ls:Alias for list'
+    'dag:Interact with the dependency graph'
+    'hcl:Interact with HCL files'
+    'info:Display Terragrunt settings'
+    'render:Render the resolved Terragrunt configuration'
+    'apply:Create or update infrastructure'
+    'destroy:Destroy previously-created infrastructure'
+    'force-unlock:Release a stuck workspace lock'
+    'import:Associate existing infrastructure with a resource'
+    'init:Prepare the working directory'
+    'output:Show root module output values'
+    'plan:Show configuration changes'
+    'refresh:Update state to match remote systems'
+    'show:Show current state or a saved plan'
+    'state:Advanced state management'
+    'test:Execute integration tests'
+    'validate:Check configuration validity'
+  )
+  backend_commands=(
+    'bootstrap:Bootstrap backend infrastructure'
+    'delete:Delete OpenTofu/Terraform state'
+    'migrate:Migrate state between units'
+  )
+  stack_commands=(
+    'generate:Generate a stack from terragrunt.stack.hcl'
+    'run:Run a command on the generated stack'
+    'output:Fetch stack output'
+    'clean:Clean the generated stack'
+  )
+  dag_commands=(
+    'graph:Graph the dependency graph in DOT format'
+  )
+  hcl_commands=(
+    'format:Recursively format HCL files'
+    'fmt:Alias for format'
+    'validate:Recursively validate HCL files'
+  )
+  info_commands=(
+    'strict:Inspect strict control settings'
+    'print:Print the Terragrunt context'
+  )
+  strict_commands=(
+    'list:List strict control settings'
+  )
+
+  global_options=(
+    '*--experiment=[Enable an experiment]:experiment:'
+    '--experiment-mode[Enable experiment mode]'
+    '--log-custom-format=[Set custom log formatting]:format:'
+    '--log-disable[Disable logging]'
+    '--log-format=[Set the log format]:format:'
+    '--log-level=[Set the logging level]:level:(stderr stdout error warn info debug trace)'
+    '--log-show-abs-paths[Show absolute paths in logs]'
+    '--no-color[Disable colored output]'
+    '*--no-tip=[Disable a specific tip]:tip:'
+    '--no-tips[Disable all tips]'
+    '--non-interactive[Assume yes for all prompts]'
+    '*--strict-control=[Enable a strict control]:control:'
+    '--strict-mode[Enable strict mode]'
+    '--working-dir=[Set the configuration directory]:directory:_directories'
+    '(-h --help)'{-h,--help}'[Show help]'
+    '(-v --version)'{-v,--version}'[Show version]'
+  )
+  filter_options=(
+    '*--filter=[Filter components]:filter expression:'
+    '--filter-affected[Filter components changed between main and HEAD]'
+    '--filter-allow-destroy[Allow destroy runs with Git-based filters]'
+    '--filters-file=[Read filter queries from a file]:file:_files'
+    '--no-filters-file[Disable automatic filter file loading]'
+  )
+  backend_feature_options=(
+    '--backend-bootstrap[Bootstrap backend infrastructure automatically]'
+    '--backend-require-bootstrap[Fail if the remote state bucket must be created]'
+    '--disable-bucket-update[Disable remote state bucket updates]'
+    '*--feature=[Set an HCL feature flag]:feature (key=value):'
+  )
+  queue_options=(
+    '--queue-ignore-dag-order[Ignore DAG ordering]'
+    '--queue-ignore-errors[Continue after dependency failures]'
+  )
+  backend_options=(
+    "${backend_feature_options[@]}"
+    '(-a --all)'{-a,--all}'[Run on all units in the stack]'
+    '--config=[Set the Terragrunt configuration file]:file:_files -g "*.hcl"'
+    '--download-dir=[Set the module download directory]:directory:_directories'
+    '--fail-fast[Stop when any unit fails]'
+  )
+  run_common_options=(
+    "${backend_feature_options[@]}"
+    "${filter_options[@]}"
+    '(-a --all)'{-a,--all}'[Run on all units in the stack]'
+    '--auth-provider-cmd=[Run a command for dynamic authentication]:command:_command_names -e'
+    '--cas-clone-depth=[Set the CAS git clone depth]:depth:'
+    '--config=[Set the Terragrunt configuration file]:file:_files -g "*.hcl"'
+    '--dependency-fetch-output-from-state[Fetch dependency output directly from state]'
+    '--destroy-dependencies-check[Check dependent units when destroying]'
+    '--download-dir=[Set the module download directory]:directory:_directories'
+    '--fail-fast[Stop when any unit fails]'
+    '--graph-root=[Set the dependency graph root]:directory:_directories'
+    '--iam-assume-role=[Assume an IAM role]:role ARN:'
+    '--iam-assume-role-duration=[Set the assumed role session duration]:duration:'
+    '--iam-assume-role-session-name=[Set the assumed role session name]:name:'
+    '--iam-assume-role-web-identity-token=[Set the web identity token]:token:'
+    '--inputs-debug[Write debug.tfvars in the working directory]'
+    '--json-out-dir=[Store JSON plan files in a directory]:directory:_directories'
+    '--no-auto-approve[Do not append -auto-approve for run --all]'
+    '--no-auto-init[Disable automatic init]'
+    '--no-auto-provider-cache-dir[Disable automatic provider cache directory]'
+    '--no-auto-retry[Disable automatic retries]'
+    '--no-cas[Disable content addressable storage]'
+    '--no-discovery-auth-provider-cmd[Skip auth provider during discovery]'
+    '--no-stack-generate[Disable automatic stack generation]'
+    '--out-dir=[Store plan files in a directory]:directory:_directories'
+    '--parallelism=[Set parallelism for all-unit runs]:count:'
+    '--provider-cache[Enable Terragrunt provider caching]'
+    '--provider-cache-dir=[Set the provider cache directory]:directory:_directories'
+    '--provider-cache-hostname=[Set the provider cache hostname]:hostname:'
+    '--provider-cache-port=[Set the provider cache port]:port:'
+    '*--provider-cache-registry-names=[Set registries cached by the provider cache]:registry:'
+    '--provider-cache-token=[Set the provider cache token]:token:'
+    '--queue-ignore-dag-order[Ignore DAG ordering]'
+    '--queue-ignore-errors[Continue after dependency failures]'
+    '--report-file=[Write a report to a file]:file:_files'
+    '--report-format=[Set the report format]:format:'
+    '--report-schema-file=[Write the report schema to a file]:file:_files'
+    '--source=[Download configuration from a source]:source URL:'
+    '*--source-map=[Replace a source URL]:source=destination:'
+    '--source-update[Refresh downloaded source code]'
+    '--summary-disable[Disable the run summary]'
+    '--summary-per-unit[Show duration per unit in the summary]'
+    '--tf-forward-stdout[Forward OpenTofu/Terraform standard output]'
+    '--tf-path=[Set the OpenTofu/Terraform binary]:executable:_files'
+    '--use-partial-parse-config-cache[Cache includes during partial parsing]'
+    '*--version-manager-file-name=[Set version manager file names]:file name:'
+  )
+
+  _arguments -C \
+    "${global_options[@]}" \
+    '1:Terragrunt command:->command' \
+    '*::argument:->arguments' && ret=0
+
+  case $state in
+    command)
+      _describe -t commands 'Terragrunt command' commands && ret=0
+      ;;
+    arguments)
+      case $line[1] in
+        backend)
+          _arguments -C \
+            "${global_options[@]}" \
+            '1:backend command:->backend_command' \
+            '*::argument:->backend_arguments' && ret=0
+          case $state in
+            backend_command)
+              _describe -t commands 'backend command' backend_commands && ret=0
+              ;;
+            backend_arguments)
+              case $line[1] in
+                bootstrap)
+                  _arguments "${global_options[@]}" "${backend_options[@]}" && ret=0
+                  ;;
+                delete)
+                  _arguments \
+                    "${global_options[@]}" \
+                    "${backend_options[@]}" \
+                    '--force[Force deletion when the bucket is not versioned]' && ret=0
+                  ;;
+                migrate)
+                  _arguments \
+                    "${global_options[@]}" \
+                    "${backend_feature_options[@]}" \
+                    '--config=[Set the Terragrunt configuration file]:file:_files -g "*.hcl"' \
+                    '--download-dir=[Set the module download directory]:directory:_directories' \
+                    '--force[Force migration when the bucket is not versioned]' \
+                    '1:source unit:_directories' \
+                    '2:destination unit:_directories' && ret=0
+                  ;;
+              esac
+              ;;
+          esac
+          ;;
+        exec)
+          _arguments -C \
+            "${global_options[@]}" \
+            '--auth-provider-cmd=[Run a command for dynamic authentication]:command:_command_names -e' \
+            '--config=[Set the Terragrunt configuration file]:file:_files -g "*.hcl"' \
+            '--download-dir=[Set the module download directory]:directory:_directories' \
+            '--iam-assume-role=[Assume an IAM role]:role ARN:' \
+            '--iam-assume-role-duration=[Set the assumed role session duration]:duration:' \
+            '--iam-assume-role-session-name=[Set the assumed role session name]:name:' \
+            '--iam-assume-role-web-identity-token=[Set the web identity token]:token:' \
+            '--in-download-dir[Run the command in the download directory]' \
+            '--inputs-debug[Write debug.tfvars in the working directory]' \
+            '--tf-path=[Set the OpenTofu/Terraform binary]:executable:_files' \
+            '*::command:->exec_command' && ret=0
+          if [[ $state == exec_command ]]; then
+            if [[ $words[1] == -- ]]; then
+              if (( CURRENT == 1 )); then
+                return ret
+              fi
+              shift words
+              (( CURRENT-- ))
+            fi
+            _normal && ret=0
+          fi
+          ;;
+        run)
+          _arguments -C \
+            "${global_options[@]}" \
+            "${run_common_options[@]}" \
+            '--graph[Run the command following the dependency graph]' \
+            '*::OpenTofu/Terraform command:->tf_command' && ret=0
+          if [[ $state == tf_command ]]; then
+            if [[ $words[1] == -- ]]; then
+              if (( CURRENT == 1 )); then
+                return ret
+              fi
+              shift words
+              (( CURRENT-- ))
+            fi
+            _terragrunt_delegate_tf && ret=0
+          fi
+          ;;
+        stack)
+          _arguments -C \
+            "${global_options[@]}" \
+            '1:stack command:->stack_command' \
+            '*::argument:->stack_arguments' && ret=0
+          case $state in
+            stack_command)
+              _describe -t commands 'stack command' stack_commands && ret=0
+              ;;
+            stack_arguments)
+              case $line[1] in
+                generate|run)
+                  _arguments "${global_options[@]}" "${run_common_options[@]}" && ret=0
+                  ;;
+                output)
+                  _arguments \
+                    "${global_options[@]}" \
+                    "${run_common_options[@]}" \
+                    '--format=[Set the stack output format]:format:(json raw)' \
+                    '--json[Output stack results as JSON]' \
+                    '--raw[Output raw stack results]' && ret=0
+                  ;;
+                clean)
+                  _arguments "${global_options[@]}" && ret=0
+                  ;;
+              esac
+              ;;
+          esac
+          ;;
+        catalog)
+          _arguments \
+            "${global_options[@]}" \
+            '--ignore-file=[Add a catalog ignore file]:file:_files' \
+            '--no-hooks[Disable boilerplate hooks]' \
+            '--no-include-root[Do not include the root unit when scaffolding]' \
+            '--no-shell[Disable boilerplate shell commands]' \
+            '--root-file-name=[Set the root configuration file name]:file:_files -g "*.hcl"' && ret=0
+          ;;
+        scaffold)
+          _arguments \
+            "${global_options[@]}" \
+            "${backend_feature_options[@]}" \
+            '--no-dependency-prompt[Do not prompt to include dependencies]' \
+            '--no-hooks[Disable boilerplate hooks]' \
+            '--no-include-root[Do not include the root unit]' \
+            '--no-shell[Disable boilerplate shell commands]' \
+            '--output-folder=[Set the scaffold output directory]:directory:_directories' \
+            '--root-file-name=[Set the root configuration file name]:file:_files -g "*.hcl"' \
+            '*--var=[Set a scaffolding variable]:variable (key=value):' \
+            '*--var-file=[Read scaffolding variables from a file]:file:_files -g "*.(tfvars|json)"' && ret=0
+          ;;
+        find|fd)
+          _arguments \
+            "${global_options[@]}" \
+            "${backend_feature_options[@]}" \
+            "${filter_options[@]}" \
+            '--dag[Sort and group output by DAG]' \
+            '--dependencies[Include dependencies in JSON results]' \
+            '--exclude[Include excluded configurations in JSON results]' \
+            '--format=[Set the output format]:format:(text json)' \
+            '--include[Include configurations in JSON results]' \
+            '(-j --json)'{-j,--json}'[Output JSON]' \
+            '--no-discovery-auth-provider-cmd[Skip auth provider during discovery]' \
+            '--no-hidden[Exclude hidden directories]' \
+            '--queue-construct-as=[Construct the queue as a specific command]:command:' \
+            '--as=[Alias for queue-construct-as]:command:' \
+            '--reading[Include files read by components in JSON results]' && ret=0
+          ;;
+        list|ls)
+          _arguments \
+            "${global_options[@]}" \
+            "${backend_feature_options[@]}" \
+            "${filter_options[@]}" \
+            '--dag[Sort and group output by DAG]' \
+            '--dependencies[Include dependencies in long output]' \
+            '--format=[Set the output format]:format:(text tree long dot)' \
+            '(-l --long)'{-l,--long}'[Output in long format]' \
+            '--no-discovery-auth-provider-cmd[Skip auth provider during discovery]' \
+            '--no-hidden[Exclude hidden directories]' \
+            '--queue-construct-as=[Construct the queue as a specific command]:command:' \
+            '--as=[Alias for queue-construct-as]:command:' \
+            '(-T --tree)'{-T,--tree}'[Output in tree format]' && ret=0
+          ;;
+        dag)
+          _arguments -C \
+            "${global_options[@]}" \
+            '1:DAG command:->dag_command' \
+            '*::argument:->dag_arguments' && ret=0
+          case $state in
+            dag_command)
+              _describe -t commands 'DAG command' dag_commands && ret=0
+              ;;
+            dag_arguments)
+              if [[ $line[1] == graph ]]; then
+                _arguments \
+                  "${global_options[@]}" \
+                  "${backend_feature_options[@]}" \
+                  "${filter_options[@]}" \
+                  "${queue_options[@]}" && ret=0
+              fi
+              ;;
+          esac
+          ;;
+        hcl)
+          _arguments -C \
+            "${global_options[@]}" \
+            '1:HCL command:->hcl_command' \
+            '*::argument:->hcl_arguments' && ret=0
+          case $state in
+            hcl_command)
+              _describe -t commands 'HCL command' hcl_commands && ret=0
+              ;;
+            hcl_arguments)
+              case $line[1] in
+                format|fmt)
+                  _arguments \
+                    "${global_options[@]}" \
+                    "${filter_options[@]}" \
+                    "${queue_options[@]}" \
+                    '--check[Check formatting without rewriting files]' \
+                    '--diff[Print formatting differences]' \
+                    '*--exclude-dir=[Exclude a directory from formatting]:directory:_directories' \
+                    '--file=[Format a single HCL file]:file:_files -g "*.hcl"' \
+                    '--parallelism=[Set formatting parallelism]:count:' \
+                    '--stdin[Read HCL from standard input]' && ret=0
+                  ;;
+                validate)
+                  _arguments \
+                    "${global_options[@]}" \
+                    "${filter_options[@]}" \
+                    "${queue_options[@]}" \
+                    '--inputs[Check Terragrunt inputs against defined variables]' \
+                    '--json[Output validation results as JSON]' \
+                    '--show-config-path[Show files with invalid configurations]' \
+                    '--strict[With --inputs, reject unused Terragrunt inputs]' \
+                    '--tf-path=[Set the OpenTofu/Terraform binary]:executable:_files' && ret=0
+                  ;;
+              esac
+              ;;
+          esac
+          ;;
+        info)
+          _arguments -C \
+            "${global_options[@]}" \
+            '1:info command:->info_command' \
+            '*::argument:->info_arguments' && ret=0
+          case $state in
+            info_command)
+              _describe -t commands 'info command' info_commands && ret=0
+              ;;
+            info_arguments)
+              case $line[1] in
+                print)
+                  _arguments "${global_options[@]}" "${run_common_options[@]}" && ret=0
+                  ;;
+                strict)
+                  _arguments -C \
+                    "${global_options[@]}" \
+                    '1:strict command:->strict_command' \
+                    '*::argument:->strict_arguments' && ret=0
+                  case $state in
+                    strict_command)
+                      _describe -t commands 'strict command' strict_commands && ret=0
+                      ;;
+                    strict_arguments)
+                      if [[ $line[1] == list ]]; then
+                        _arguments \
+                          "${global_options[@]}" \
+                          '--all[Show all controls including completed ones]' \
+                          '1:strict control name:' && ret=0
+                      fi
+                      ;;
+                  esac
+                  ;;
+              esac
+              ;;
+          esac
+          ;;
+        render)
+          _arguments \
+            "${global_options[@]}" \
+            "${run_common_options[@]}" \
+            '--format=[Set the rendered output format]:format:(json)' \
+            '--json[Render the configuration as JSON]' \
+            '--out=[Set the rendered output file]:file:_files -g "*.json"' \
+            '--with-metadata[Add metadata to the rendered output]' \
+            '(-w --write)'{-w,--write}'[Write the rendered configuration to a file]' && ret=0
+          ;;
+        apply|destroy|force-unlock|import|init|output|plan|refresh|show|state|test|validate)
+          shift words
+          (( CURRENT-- ))
+          _terragrunt_delegate_tf && ret=0
+          ;;
+      esac
+      ;;
+  esac
+
+  return ret
+}
+
+_terragrunt "$@"

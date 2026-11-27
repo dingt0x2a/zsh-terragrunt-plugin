@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Compiled Zsh files and completion caches
+*.zwc
+.zcompdump*
